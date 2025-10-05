@@ -1,18 +1,30 @@
+"use client"
+
 import {
   Card,
   CardContent,
   CardDescription,
   CardHeader,
   CardTitle,
-} from "@/components/ui/card";
+} from "@/components/ui/card"
+import { ArrowLeft } from "lucide-react"
+import { useRouter } from "next/navigation"
 
 export default function Page() {
+  const router = useRouter()
+
   return (
-    <div className="flex min-h-svh w-full items-center justify-center p-6 md:p-10">
+    <div className="flex min-h-svh w-full bg-gray-950 items-center justify-center p-6 md:p-10">
       <div className="w-full max-w-sm">
         <div className="flex flex-col gap-6">
           <Card>
             <CardHeader>
+              <button className="self-start" onClick={() => router.push("/")}>
+                <ArrowLeft
+                  color="white"
+                  className="-ml-1 cursor-pointer opacity-20"
+                />
+              </button>
               <CardTitle className="text-2xl">
                 Thank you for signing up!
               </CardTitle>
@@ -28,5 +40,5 @@ export default function Page() {
         </div>
       </div>
     </div>
-  );
+  )
 }

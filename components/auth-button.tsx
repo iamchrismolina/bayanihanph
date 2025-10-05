@@ -1,15 +1,24 @@
-import Link from "next/link";
-import { Button } from "./ui/button";
-import { createClient } from "@/lib/supabase/server";
-import { LogoutButton } from "./logout-button";
+"use client"
 
-export async function AuthButton() {
-  const supabase = await createClient();
+import { createClient } from "@/lib/supabase/client"
+import { JwtPayload } from "@supabase/auth-js" // or Supabase type for claims
+import Link from "next/link"
+import { useEffect, useState } from "react"
+import { LogoutButton } from "./logout-button"
+import { Button } from "./ui/button"
 
-  // You can also use getUser() which will be slower.
-  const { data } = await supabase.auth.getClaims();
+export function AuthButton() {
+  const supabase = createClient()
+  const [user, setUser] = useState<JwtPayload | null>(null) // ✅ correct type
 
-  const user = data?.claims;
+  useEffect(() => {
+    async function getUser() {
+      const { data } = await supabase.auth.getClaims()
+      setUser(data?.claims ?? null) // default to null if undefined
+    }
+
+    getUser()
+  }, [])
 
   return user ? (
     <div className="flex items-center gap-4">
@@ -25,5 +34,5 @@ export async function AuthButton() {
         <Link href="/auth/sign-up">Sign up</Link>
       </Button>
     </div>
-  );
+  )
 }
