@@ -18,7 +18,7 @@ export function AuthButton() {
     }
 
     getUser()
-  }, [])
+  }, [supabase])
 
   return user ? (
     <div className="flex items-center gap-4">

@@ -33,12 +33,19 @@ export default function Map({ children }: MapProps) {
     <MapContainer
       center={[11.0456, 123.9853]}
       zoom={12}
+      minZoom={3}
+      maxBounds={[
+        [-90, -180],
+        [90, 180],
+      ]}
+      maxBoundsViscosity={1.0}
       scrollWheelZoom={true}
       className="h-screen"
     >
       <TileLayer
         attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
         url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+        noWrap={true}
       />
       {children}
     </MapContainer>
