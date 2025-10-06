@@ -16,6 +16,7 @@ import { ArrowLeft } from "lucide-react"
 import Link from "next/link"
 import { usePathname, useRouter } from "next/navigation"
 import { useState } from "react"
+import { toast } from "sonner"
 
 export function LoginForm({
   className,
@@ -41,9 +42,13 @@ export function LoginForm({
       })
       if (error) throw error
       // Update this route to redirect to an authenticated route. The user already has an active session.
+      toast.success(
+        <span className="text-green-500">Successfully logged in</span>
+      )
       router.push("/shelters")
     } catch (error: unknown) {
       setError(error instanceof Error ? error.message : "An error occurred")
+      toast.error(error instanceof Error ? error.message : "An error occurred")
     } finally {
       setIsLoading(false)
     }
