@@ -67,3 +67,7 @@
     @apply bg-background text-foreground;
   }
 }
+
+.custom-cursor .leaflet-container {
+  cursor: url("/cursor-marker.svg") 11 23, pointer !important;
+}

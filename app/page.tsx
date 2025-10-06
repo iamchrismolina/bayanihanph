@@ -32,7 +32,7 @@ export default function Home() {
 
   useEffect(() => {
     setMounted(true)
-  })
+  }, [])
 
   if (!mounted) return null
 

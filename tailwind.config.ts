@@ -1,4 +1,4 @@
-import type { Config } from "tailwindcss";
+import type { Config } from "tailwindcss"
 
 export default {
   darkMode: ["class"],
@@ -60,4 +60,5 @@ export default {
     },
   },
   plugins: [require("tailwindcss-animate")],
-} satisfies Config;
+  safelist: ['cursor-[url("/cursor-marker.png")_11_23,_pointer]'],
+} satisfies Config
