@@ -38,7 +38,7 @@ export default function Home() {
 
   return (
     <main className="relative h-screen flex flex-col items-center">
-      <nav className="fixed left-0 z-[1000] flex w-full justify-center h-16">
+      <nav className="fixed left-0 z-[500] flex w-full justify-center h-16">
         <div className="w-full max-w-5xl flex justify-between items-center p-3 px-5 text-sm">
           <div className="flex gap-5 items-center font-semibold">
             <Link href={"/"}>Next.js Supabase Starter</Link>
@@ -52,7 +52,7 @@ export default function Home() {
                 <DialogTrigger className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 h-8 rounded-md px-3 text-xs border border-input bg-background shadow-sm hover:bg-accent hover:text-accent-foreground">
                   Sign in
                 </DialogTrigger>
-                <DialogContent className="z-[1300] p-0 w-full w-96 data-[state=open]:!animate-none data-[state=closed]:!animate-none">
+                <DialogContent className="z-[500] p-0 w-full w-96 data-[state=open]:!animate-none data-[state=closed]:!animate-none">
                   <DialogTitle hidden />
                   <DialogDescription hidden />
                   <LoginForm className="bg-transparent" />
@@ -66,7 +66,7 @@ export default function Home() {
                   <DialogDescription hidden />
                   Sign up
                 </DialogTrigger>
-                <DialogContent className="z-[1300] p-0 w-96 data-[state=open]:!animate-none data-[state=closed]:!animate-none">
+                <DialogContent className="z-[500] p-0 w-96 data-[state=open]:!animate-none data-[state=closed]:!animate-none">
                   <SignUpForm className="bg-transparent" />
                 </DialogContent>
               </Dialog>
@@ -84,7 +84,7 @@ export default function Home() {
         </Map>
       </div>
 
-      <footer className="fixed left-0 bottom-0 z-[1000] w-full h-32 bg-transparent flex justify-center items-center">
+      <footer className="fixed left-0 bottom-0 z-[400] w-full h-32 bg-transparent flex justify-center items-center">
         {mounted && (
           <button className="p-4 rounded-full bg-black text-white cursor-pointer">
             Footer Help Notice etc
@@ -94,7 +94,7 @@ export default function Home() {
       <div
         className={`${
           displayOverlay
-            ? "fixed left-0 top-0 z-[1100] w-screen h-screen"
+            ? "fixed left-0 top-0 z-[500] w-screen h-screen"
             : "static"
         } bg-white/20 `}
       ></div>

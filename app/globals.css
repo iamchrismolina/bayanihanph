@@ -71,3 +71,12 @@
 .custom-cursor .leaflet-container {
   cursor: url("/cursor-marker.svg") 11 23, pointer !important;
 }
+
+.google-color {
+  /* background-color: #ea4335; */
+  background-color: #4285f4;
+}
+
+.waze-color {
+  background-color: #0099ff;
+}
