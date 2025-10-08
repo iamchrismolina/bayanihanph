@@ -4,7 +4,7 @@ const ShelterStatusEnum = z.enum(["OPEN", "CLOSED", "MAINTENANCE"])
 
 const ShelterSchema = z
   .object({
-    public_id: z.uuid().optional(),
+    publicId: z.uuid().optional(),
     name: z.string(),
     address: z.string(),
     status: ShelterStatusEnum,
