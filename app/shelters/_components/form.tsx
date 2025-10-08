@@ -1,13 +1,14 @@
 "use client"
 
+import { useShelters } from "@/app/shelters-provider"
 import {
   ShelterSchema,
   ShelterStatusEnum,
   type Shelter,
   type ShelterInput,
   type ShelterOutput,
-  type ShelterStatus,
 } from "@/app/types/shelter"
+import AlertButton from "@/components/alert-button"
 import { Button } from "@/components/ui/button"
 import {
   Form,
@@ -28,30 +29,26 @@ import {
   SelectValue,
 } from "@/components/ui/select"
 import { Textarea } from "@/components/ui/textarea"
+import { camelToSnake } from "@/utils/caseConverter"
 import { zodResolver } from "@hookform/resolvers/zod"
+import { Construction, DoorClosed, DoorOpen } from "lucide-react"
+import { useState } from "react"
 import { useForm } from "react-hook-form"
 
-interface ShelterFormProps {
-  setName: React.Dispatch<React.SetStateAction<string>>
-  setAddress: React.Dispatch<React.SetStateAction<string>>
-  setStatus: React.Dispatch<React.SetStateAction<ShelterStatus>>
-  setCapacity: React.Dispatch<React.SetStateAction<number>>
-  setCurrentOccupancy: React.Dispatch<React.SetStateAction<number>>
-  setDescription: React.Dispatch<React.SetStateAction<string | undefined>>
-  setIsSubmitted: React.Dispatch<React.SetStateAction<boolean>>
-}
-
 interface FormProps {
-  formSetter: ShelterFormProps
+  displayShelterModal: React.Dispatch<React.SetStateAction<boolean>>
   latitude: number
   longitude: number
 }
 
 export default function ShelterForm({
-  formSetter,
+  displayShelterModal,
   latitude,
   longitude,
 }: FormProps) {
+  const [isOpenConfirm, setIsOpenConfirm] = useState(false)
+  const { addShelter, postNewShelter } = useShelters()
+
   const form = useForm<ShelterInput, any, ShelterOutput | any>({
     resolver: zodResolver(ShelterSchema),
     defaultValues: {
@@ -66,155 +63,143 @@ export default function ShelterForm({
     },
   })
 
-  function onSubmit({
-    name,
-    address,
-    status,
-    lat,
-    lng,
-    capacity,
-    currentOccupancy,
-    description,
-  }: Shelter) {
-    console.log("Values ", {
-      name,
-      address,
-      status,
-      lat,
-      lng,
-      capacity,
-      currentOccupancy,
-      description,
-    })
-    formSetter.setName(name)
-    formSetter.setAddress(address)
-    formSetter.setStatus(status)
-    formSetter.setCapacity(capacity)
-    formSetter.setCurrentOccupancy(currentOccupancy)
-    formSetter.setDescription(description)
-    formSetter.setIsSubmitted(true)
+  function onSubmit(values: Shelter) {
+    const newShelter = {
+      ...values,
+      isVerified: false,
+      confirmations: 0,
+    }
+
+    const snakedCasedShelter = camelToSnake(newShelter)
+    postNewShelter(snakedCasedShelter)
+    addShelter(newShelter)
     form.reset()
+    displayShelterModal(false)
   }
 
   return (
-    <Form {...form}>
-      <form
-        onSubmit={form.handleSubmit(onSubmit)}
-        className="relative z-[1200] space-y-8"
-      >
-        <div className="flex flex-col gap-2">
-          <Label className="text-lg font-thin">Personal details *</Label>
-          <FormField
-            control={form.control}
-            name="name"
-            render={({ field }) => (
-              <FormItem>
-                <FormLabel>Name *</FormLabel>
-                <FormControl>
-                  <Input
-                    className="w-full max-w-[50%]"
-                    placeholder="John Doe"
-                    type="text"
-                    {...field}
-                    required
-                  />
-                </FormControl>
-                <FormDescription>
-                  This is your public display name.
-                </FormDescription>
-                <FormMessage />
-              </FormItem>
-            )}
-          />
-        </div>
-        <div className="flex flex-col gap-2">
-          <Label className="text-lg font-thin">Shelter info *</Label>
-          <div>
+    <>
+      <Form {...form}>
+        <form
+          onSubmit={(e) => {
+            e.preventDefault()
+            setIsOpenConfirm(true)
+          }}
+          className="relative z-[1200] space-y-8 bg-white p-6 rounded-2xl w-full mx-auto"
+        >
+          {/* Shelter Name + Address */}
+          <div className="space-y-4">
+            <FormField
+              control={form.control}
+              name="name"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel className="font-medium text-black">
+                    Shelter Name *
+                  </FormLabel>
+                  <FormControl>
+                    <Input
+                      className="text-black"
+                      placeholder="Ex. Barangay Hall"
+                      {...field}
+                      required
+                    />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
             <FormField
               control={form.control}
               name="address"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Address</FormLabel>
+                  <FormLabel className="font-medium text-black">
+                    Address *
+                  </FormLabel>
                   <FormControl>
                     <Input
-                      placeholder="123 Main Street"
-                      type="text"
+                      className="text-black"
+                      placeholder="123 Main Street, City"
                       {...field}
                       required
                     />
                   </FormControl>
-                  <FormDescription>
-                    Detailed information of the residence
-                  </FormDescription>
                   <FormMessage />
                 </FormItem>
               )}
             />
           </div>
-        </div>
-        <div>
-          <FormField
-            control={form.control}
-            name="status"
-            render={({ field }) => (
-              <FormItem>
-                <FormLabel>Status *</FormLabel>
-                <Select
-                  onValueChange={field.onChange}
-                  defaultValue={field.value}
-                  required
-                >
-                  <FormControl>
-                    <SelectTrigger>
-                      <SelectValue placeholder="Select shelter status" />
-                    </SelectTrigger>
-                  </FormControl>
-                  <SelectContent className="relative z-[2000] left-5">
-                    <SelectItem
-                      className="cursor-pointer"
-                      value={ShelterStatusEnum.enum.OPEN}
-                    >
-                      Open
-                    </SelectItem>
-                    <SelectItem
-                      className="cursor-pointer"
-                      value={ShelterStatusEnum.enum.MAINTENANCE}
-                    >
-                      Maintenance
-                    </SelectItem>
-                    <SelectItem
-                      className="cursor-pointer"
-                      value={ShelterStatusEnum.enum.CLOSED}
-                    >
-                      Closed
-                    </SelectItem>
-                  </SelectContent>
-                </Select>
-                <FormDescription>Current status of the shelter</FormDescription>
-              </FormItem>
-            )}
-          />
-        </div>
-        <div className="flex flex-col gap-2">
-          <Label className="text-lg font-thin">Availability status *</Label>
-          <div className="grid grid-cols-2 gap-4">
+
+          {/* Status */}
+          <div>
+            <FormField
+              control={form.control}
+              name="status"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel className="font-medium text-black">
+                    Status *
+                  </FormLabel>
+                  <Select
+                    onValueChange={field.onChange}
+                    defaultValue={field.value}
+                    required
+                  >
+                    <FormControl>
+                      <SelectTrigger className="!bg-white text-black">
+                        <SelectValue placeholder="Select shelter status" />
+                      </SelectTrigger>
+                    </FormControl>
+                    <SelectContent className="relative left-5 z-[500] bg-white cursor-pointer">
+                      <SelectItem
+                        className="text-green-600 font-medium cursor-pointer flex"
+                        value={ShelterStatusEnum.enum.OPEN}
+                      >
+                        Open
+                      </SelectItem>
+                      <SelectItem
+                        className="text-yellow-600 font-medium cursor-pointer"
+                        value={ShelterStatusEnum.enum.MAINTENANCE}
+                      >
+                        Maintenance
+                      </SelectItem>
+                      <SelectItem
+                        className="text-red-600 font-medium cursor-pointer flex"
+                        value={ShelterStatusEnum.enum.CLOSED}
+                      >
+                        Closed
+                      </SelectItem>
+                    </SelectContent>
+                  </Select>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+          </div>
+
+          {/* Capacity + Occupancy */}
+          <div className="grid grid-cols-2 gap-6">
             <FormField
               control={form.control}
               name="capacity"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Capacity</FormLabel>
+                  <FormLabel className="font-medium text-black">
+                    Capacity *
+                  </FormLabel>
                   <FormControl>
                     <Input
-                      placeholder="0"
+                      className="appearance-none [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none [&::-moz-inner-spin-button]:appearance-none text-black"
                       type="number"
                       min={0}
+                      placeholder="0"
                       {...field}
-                      required
                     />
                   </FormControl>
-                  <FormDescription>Shelter maximum capacity</FormDescription>
+                  <FormDescription className="text-xs text-gray-500">
+                    Maximum number of people the shelter can hold
+                  </FormDescription>
                   <FormMessage />
                 </FormItem>
               )}
@@ -224,50 +209,70 @@ export default function ShelterForm({
               name="currentOccupancy"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Current Occupants *</FormLabel>
+                  <FormLabel className="font-medium text-black">
+                    Current Occupants *
+                  </FormLabel>
                   <FormControl>
                     <Input
-                      placeholder="0"
+                      className="appearance-none [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none [&::-moz-inner-spin-button]:appearance-none text-black"
                       type="number"
                       min={0}
+                      placeholder="0"
                       {...field}
-                      required
                     />
                   </FormControl>
-                  <FormDescription>
-                    No. of residents in the shelter
+                  <FormDescription className="text-xs text-gray-500">
+                    People currently inside
                   </FormDescription>
                   <FormMessage />
                 </FormItem>
               )}
             />
           </div>
-          <div className="mt-4">
-            <FormField
-              control={form.control}
-              name="description"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Description *</FormLabel>
-                  <FormControl>
-                    <Textarea
-                      rows={7}
-                      placeholder="Comments/notes about the shelter"
-                      className="resize-none"
-                      {...field}
-                    />
-                  </FormControl>
-                </FormItem>
-              )}
-            />
+
+          {/* Description */}
+          <FormField
+            control={form.control}
+            name="description"
+            render={({ field }) => (
+              <FormItem>
+                <FormLabel className="font-medium text-black">
+                  Description
+                </FormLabel>
+                <FormControl>
+                  <Textarea
+                    rows={4}
+                    placeholder="Notes, caretaker info, contact no., conditions..."
+                    className="resize-none text-black !bg-white
+                    !focus-visible:outline-none !focus-visible:ring-0 !focus-visible:border-black !border-black !outline-none !outline-black !outline-0
+                    "
+                    {...field}
+                  />
+                </FormControl>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+
+          {/* Submit */}
+          <div className="w-full flex justify-end">
+            <Button className="px-6 py-2 text-white rounded-lg bg-green-600 hover:bg-green-700">
+              Submit
+            </Button>
           </div>
-        </div>
-        <div className="w-full flex justify-center">
-          <Button className="text-center" type="submit">
-            Submit
-          </Button>
-        </div>
-      </form>
-    </Form>
+        </form>
+      </Form>
+
+      {/* Confirmation Modal */}
+      <AlertButton
+        dialogOpen={isOpenConfirm}
+        dialogOpenChange={setIsOpenConfirm}
+        title="Share this shelter with the community?"
+        description="By adding this shelter, you help neighbors find a safe place during emergencies. You can edit or remove it later if needed."
+        cancelText="Not yet"
+        actionText="Yes, share shelter"
+        action={form.handleSubmit(onSubmit)}
+      />
+    </>
   )
 }
