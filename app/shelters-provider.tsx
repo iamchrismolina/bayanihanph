@@ -111,7 +111,7 @@ export default function SheltersProvider({
         (s) =>
           s.tempId !== id &&
           String(s.id) !== String(id) &&
-          String(s.public_id) !== String(id)
+          String(s.publicId) !== String(id)
       )
     )
   }
@@ -121,7 +121,7 @@ export default function SheltersProvider({
       prev.map((s) =>
         s.tempId === id ||
         String(s.id) === String(id) ||
-        String(s.public_id) === String(id)
+        String(s.publicId) === String(id)
           ? updated
           : s
       )
