@@ -26,7 +26,6 @@ export default function AuthProvider({ children }: AuthProviderProps) {
     async function getSession() {
       try {
         const { data, error } = await supabase.auth.getSession()
-        console.log("11110 ", data)
 
         if (error) throw error
 
