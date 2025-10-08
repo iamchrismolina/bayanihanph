@@ -1,3 +1,5 @@
+"use client"
+
 import { useAuth } from "@/app/auth-provider"
 import { Separator } from "@/components/ui/separator"
 import { createClient } from "@/lib/supabase/client"
@@ -5,6 +7,7 @@ import { ShelterStatus } from "@/types/shelter"
 import { AlertCircle, CheckCircle, ThumbsUp } from "lucide-react"
 import dynamic from "next/dynamic"
 import { useState } from "react"
+import AlertButton from "./alert-button"
 
 const Popup = dynamic(() => import("react-leaflet").then((mod) => mod.Popup), {
   ssr: false,
@@ -38,6 +41,7 @@ export default function PopupCustom({
   confirmations,
 }: PopupCustomProps) {
   const [localConfirmations, setLocalConfirmations] = useState(confirmations)
+  const [displayConfirmModal, setDisplayConfirmModal] = useState(false)
   const supabase = createClient()
   const { currentUser } = useAuth()
 
@@ -87,113 +91,126 @@ export default function PopupCustom({
   }
 
   return (
-    <Popup>
-      <div className="p-2 w-64 text-sm">
-        {/* Title row with verification badge */}
-        <div className="flex items-center justify-between mb-1">
-          <h3 className="font-bold text-base">{name}</h3>
-          {isVerified ? (
-            <span className="flex items-center text-green-600 text-xs font-semibold gap-1">
-              <CheckCircle className="text-green-600" size={14} /> Verified
-            </span>
-          ) : (
-            <span className="flex items-center text-gray-500 text-xs gap-1">
-              <AlertCircle className="text-yellow-600" size={14} /> Unverified
-            </span>
-          )}
-        </div>
-
-        {/* Address */}
-        <p className="text-gray-600 mb-2">{address}</p>
-
-        {/* Status and occupancy */}
-        <div className="space-y-1">
-          <p>
-            <span className="font-semibold">Status:</span>{" "}
-            <span
-              className={`px-2 py-0.5 rounded text-white text-xs ${
-                status === "OPEN"
-                  ? "bg-green-500"
-                  : status === "MAINTENANCE"
-                  ? "bg-yellow-500"
-                  : "bg-red-500"
-              }`}
-            >
-              {status}
-            </span>
-          </p>
-          <p>
-            <span className="font-semibold">Occupancy:</span> {currentOccupancy}{" "}
-            / {capacity}
-          </p>
-          <div className="w-full bg-gray-200 rounded-full h-2">
-            <div
-              className="bg-green-500 h-2 rounded-full"
-              style={{ width: `${(currentOccupancy / capacity) * 100}%` }}
-            />
+    <>
+      <Popup>
+        <div className="p-2 w-64 text-sm">
+          {/* Title row with verification badge */}
+          <div className="flex items-center justify-between mb-1">
+            <h3 className="font-bold text-base">{name}</h3>
+            {isVerified ? (
+              <span className="flex items-center text-green-600 text-xs font-semibold gap-1">
+                <CheckCircle className="text-green-600" size={14} /> Verified
+              </span>
+            ) : (
+              <span className="flex items-center text-gray-500 text-xs gap-1">
+                <AlertCircle className="text-yellow-600" size={14} /> Unverified
+              </span>
+            )}
           </div>
 
-          {/* Coordinates small */}
-          <p className="text-xs text-gray-500">
-            [{lat.toFixed(3)}, {lng.toFixed(3)}]
-          </p>
-        </div>
+          {/* Address */}
+          <p className="text-gray-600 mb-2">{address}</p>
 
-        {/* Optional description */}
-        {description && (
-          <p className="mt-2 text-gray-700 text-sm">
-            <span className="font-semibold">Note:</span> {description}
-          </p>
-        )}
+          {/* Status and occupancy */}
+          <div className="space-y-1">
+            <p>
+              <span className="font-semibold">Status:</span>{" "}
+              <span
+                className={`px-2 py-0.5 rounded text-white text-xs ${
+                  status === "OPEN"
+                    ? "bg-green-500"
+                    : status === "MAINTENANCE"
+                    ? "bg-yellow-500"
+                    : "bg-red-500"
+                }`}
+              >
+                {status}
+              </span>
+            </p>
+            <p>
+              <span className="font-semibold">Occupancy:</span>{" "}
+              {currentOccupancy} / {capacity}
+            </p>
+            <div className="w-full bg-gray-200 rounded-full h-2">
+              <div
+                className="bg-green-500 h-2 rounded-full"
+                style={{ width: `${(currentOccupancy / capacity) * 100}%` }}
+              />
+            </div>
 
-        {/* Confirmations */}
-        <div className="flex items-center justify-between mt-2">
-          <div className="flex items-center gap-1 text-xs text-gray-600">
-            <ThumbsUp size={14} className="text-blue-500" />
-            <span>{localConfirmations} confirmations</span>
+            {/* Coordinates small */}
+            <p className="text-xs text-gray-500">
+              [{lat.toFixed(3)}, {lng.toFixed(3)}]
+            </p>
           </div>
-          {currentUser && publicId ? (
-            <button
-              onClick={() => toggleConfirmation(publicId, currentUser.id)}
-              className="px-2 py-1 rounded bg-blue-500 text-white text-xs hover:bg-blue-600"
-            >
-              Confirm
-            </button>
-          ) : (
-            <button className="px-2 py-1 rounded bg-muted-foreground text-white text-xs">
-              Confirm
-            </button>
+
+          {/* Optional description */}
+          {description && (
+            <p className="mt-2 text-gray-700 text-sm">
+              <span className="font-semibold">Note:</span> {description}
+            </p>
           )}
-        </div>
 
-        <Separator className="my-2" />
+          {/* Confirmations */}
+          <div className="flex items-center justify-between mt-2">
+            <div className="flex items-center gap-1 text-xs text-gray-600">
+              <ThumbsUp size={14} className="text-blue-500" />
+              <span>{localConfirmations} confirmations</span>
+            </div>
+            {currentUser && publicId ? (
+              <button
+                onClick={() => setDisplayConfirmModal(true)}
+                className="px-2 py-1 rounded bg-blue-500 text-white text-xs hover:bg-blue-600"
+              >
+                Confirm
+              </button>
+            ) : (
+              <button className="px-2 py-1 rounded bg-muted-foreground text-white text-xs">
+                Confirm
+              </button>
+            )}
+          </div>
 
-        {/* External links */}
-        <div className="flex gap-2 mt-2">
-          <a
-            href={`https://www.google.com/maps/search/?api=1&query=${lat},${lng}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-1 px-2 py-1 rounded-md google-color text-white text-sm flex-1"
-          >
-            <img
-              src="/google-maps.svg"
-              alt="Google Maps"
-              className="w-4 h-4 bg-white rounded-full"
-            />
-            <span className="text-white">Google Maps</span>
-          </a>
-          <a
-            href={`https://waze.com/ul?ll=${lat},${lng}&navigate=yes`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-1 justify-center py-1 rounded-md waze-color text-sm flex-1"
-          >
-            <img src="/waze.svg" alt="Waze" className="w-4 h-4" />
-            <span className="font-semibold text-black">Waze</span>
-          </a>
+          <Separator className="my-2" />
+
+          {/* External links */}
+          <div className="flex gap-2 mt-2">
+            <a
+              href={`https://www.google.com/maps/search/?api=1&query=${lat},${lng}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-1 px-2 py-1 rounded-md google-color text-white text-sm flex-1"
+            >
+              <img
+                src="/google-maps.svg"
+                alt="Google Maps"
+                className="w-4 h-4 bg-white rounded-full"
+              />
+              <span className="text-white">Google Maps</span>
+            </a>
+            <a
+              href={`https://waze.com/ul?ll=${lat},${lng}&navigate=yes`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-1 justify-center py-1 rounded-md waze-color text-sm flex-1"
+            >
+              <img src="/waze.svg" alt="Waze" className="w-4 h-4" />
+              <span className="font-semibold text-black">Waze</span>
+            </a>
+          </div>
         </div>
-      </div>
-    </Popup>
+      </Popup>
+      {currentUser && publicId && (
+        <AlertButton
+          dialogOpen={displayConfirmModal}
+          dialogOpenChange={setDisplayConfirmModal}
+          title="Confirm this shelter?"
+          description="By confirming, you help the community trust this shelter as safe and available. Your support makes a difference."
+          cancelText="cancel"
+          actionText="Add my support"
+          action={() => toggleConfirmation(publicId, currentUser.id)}
+        />
+      )}
+    </>
   )
 }
