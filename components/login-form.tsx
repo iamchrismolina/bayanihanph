@@ -28,6 +28,7 @@ export function LoginForm({
   const [isLoading, setIsLoading] = useState(false)
   const router = useRouter()
   const pathname = usePathname()
+  const locale = pathname.split("/")[1]
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -42,8 +43,9 @@ export function LoginForm({
       })
       if (error) throw error
       // Update this route to redirect to an authenticated route. The user already has an active session.
+
       toast.success("Successfully logged in")
-      router.push("/shelters")
+      router.push(`/${locale}/shelters`)
     } catch (error: unknown) {
       setError(error instanceof Error ? error.message : "An error occurred")
       toast.error(error instanceof Error ? error.message : "An error occurred")
@@ -56,8 +58,11 @@ export function LoginForm({
     <div className={cn("flex flex-col gap-6", className)} {...props}>
       <Card>
         <CardHeader>
-          <button className="self-start" onClick={() => router.push("/")}>
-            {pathname !== "/" && (
+          <button
+            className="self-start"
+            onClick={() => router.push(`/${locale}`)}
+          >
+            {pathname !== `/${locale}` && (
               <ArrowLeft
                 color="white"
                 className="-ml-1 cursor-pointer opacity-20"
@@ -87,7 +92,7 @@ export function LoginForm({
                 <div className="flex items-center">
                   <Label htmlFor="password">Password</Label>
                   <Link
-                    href="/auth/forgot-password"
+                    href={`/${locale}/auth/forgot-password`}
                     className="ml-auto inline-block text-sm underline-offset-4 hover:underline"
                   >
                     Forgot your password?
@@ -109,7 +114,7 @@ export function LoginForm({
             <div className="mt-4 text-center text-sm">
               Don&apos;t have an account?{" "}
               <Link
-                href="/auth/sign-up"
+                href={`/${locale}/auth/sign-up`}
                 className="underline underline-offset-4"
               >
                 Sign up

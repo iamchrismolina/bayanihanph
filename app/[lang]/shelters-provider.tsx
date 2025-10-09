@@ -54,7 +54,6 @@ export default function SheltersProvider({
         })
         .map(({ shelterConfirmations, ...shelters }) => shelters)
 
-      console.log("11112 ", sheltersOnly)
       setShelters((sheltersOnly as UIShelter[]) ?? [])
     } catch (error: unknown) {
       console.error(
@@ -84,7 +83,6 @@ export default function SheltersProvider({
       if (error) throw error
 
       if (data && data.length > 0) {
-        // ✅ replace temp shelter with the real DB shelter
         replaceShelter(tempId, {
           ...snakeToCamel(data[0]),
           isSyncing: false,
@@ -93,7 +91,6 @@ export default function SheltersProvider({
 
       toast.success("Successfully added new shelter")
     } catch (error: unknown) {
-      // ✅ remove by tempId
       removeShelter(tempId)
       const errMsg =
         error instanceof Error ? error.message : "An error occurred"

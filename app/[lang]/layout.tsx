@@ -5,8 +5,10 @@ import { snakeToCamel } from "@/utils/caseConverter"
 import type { Metadata } from "next"
 import { ThemeProvider } from "next-themes"
 import { Geist } from "next/font/google"
+import "../globals.css"
 import AuthProvider from "./auth-provider"
-import "./globals.css"
+import { getDictionary } from "./dictionaries"
+import IntlProvider from "./intl-provider"
 import SheltersProvider from "./shelters-provider"
 
 const defaultUrl = process.env.VERCEL_URL
@@ -26,11 +28,20 @@ const geistSans = Geist({
   subsets: ["latin"],
 })
 
+export async function generateStaticParams() {
+  return [{ lang: "en" }, { lang: "cebuano" }, { lang: "tagalog" }]
+}
+
 export default async function RootLayout({
+  params,
   children,
 }: Readonly<{
+  params: Promise<{ lang: "en" | "cebuano" | "tagalog" }>
   children: React.ReactNode
 }>) {
+  const { lang } = await params
+  const dict = await getDictionary(lang)
+
   const supabase = await createClient()
   const { data: sheltersConfirmations, error } = await supabase
     .from("shelters")
@@ -54,21 +65,23 @@ export default async function RootLayout({
   const initialShelters = sheltersOnly
 
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang={(await params).lang} suppressHydrationWarning>
       <body className={`${geistSans.className} antialiased`}>
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="system"
-          enableSystem
-          disableTransitionOnChange
-        >
-          <AuthProvider>
-            <SheltersProvider initialShelters={initialShelters ?? []}>
-              {children}
-            </SheltersProvider>
-          </AuthProvider>
-          <Toaster position="bottom-right" richColors />
-        </ThemeProvider>
+        <IntlProvider dict={dict}>
+          <ThemeProvider
+            attribute="class"
+            defaultTheme="system"
+            enableSystem
+            disableTransitionOnChange
+          >
+            <AuthProvider>
+              <SheltersProvider initialShelters={initialShelters ?? []}>
+                {children}
+              </SheltersProvider>
+            </AuthProvider>
+            <Toaster position="bottom-right" richColors />
+          </ThemeProvider>
+        </IntlProvider>
       </body>
     </html>
   )

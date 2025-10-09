@@ -1,6 +1,6 @@
 "use client"
 
-import { useShelters } from "@/app/shelters-provider"
+import { useShelters } from "@/app/[lang]/shelters-provider"
 import {
   ShelterSchema,
   ShelterStatusEnum,
@@ -20,7 +20,6 @@ import {
   FormMessage,
 } from "@/components/ui/form"
 import { Input } from "@/components/ui/input"
-import { Label } from "@/components/ui/label"
 import {
   Select,
   SelectContent,
@@ -31,7 +30,6 @@ import {
 import { Textarea } from "@/components/ui/textarea"
 import { camelToSnake } from "@/utils/caseConverter"
 import { zodResolver } from "@hookform/resolvers/zod"
-import { Construction, DoorClosed, DoorOpen } from "lucide-react"
 import { useState } from "react"
 import { useForm } from "react-hook-form"
 

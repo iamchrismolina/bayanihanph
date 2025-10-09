@@ -1,3 +1,4 @@
+import { locales } from "@/app/[lang]/dictionaries"
 import { createServerClient } from "@supabase/ssr"
 import { NextResponse, type NextRequest } from "next/server"
 import { hasEnvVars } from "../utils"
@@ -47,20 +48,67 @@ export async function updateSession(request: NextRequest) {
   const { data } = await supabase.auth.getClaims()
   const user = data?.claims
 
+  // outside
+  const { pathname } = request.nextUrl
+  const pathnameLocale = pathname.split("/")[1]
+  const currentLocale = locales.includes(pathnameLocale) ? pathnameLocale : "en"
+
+  // ----------------------
+  // CASE 1: Root "/" → redirect to "/en"
+  // ----------------------
+  if (pathname === "/") {
+    const url = request.nextUrl.clone()
+    url.pathname = "/en"
+    return NextResponse.redirect(url)
+  }
+
+  // ----------------------
+  // CASE 2: Normalize auth routes
+  // ----------------------
   if (
-    request.nextUrl.pathname !== "/" &&
-    !user &&
-    !request.nextUrl.pathname.startsWith("/login") &&
-    !request.nextUrl.pathname.startsWith("/auth")
+    pathname === `/${currentLocale}/auth` ||
+    pathname === `/${currentLocale}/login`
   ) {
-    // no user, potentially respond by redirecting the user to the login page
     const url = request.nextUrl.clone()
-    url.pathname = "/auth/login"
+    url.pathname = `/${currentLocale}/auth/login`
     return NextResponse.redirect(url)
-  } else if (request.nextUrl.pathname === "/" && user) {
-    const url = request.nextUrl.clone()
-    url.pathname = "/shelters"
-    return NextResponse.redirect(url)
+  }
+
+  // ----------------------
+  // CASE 3: User IS authenticated
+  // ----------------------
+  if (user) {
+    const authPages = [
+      `/${currentLocale}`,
+      `/${currentLocale}/auth/login`,
+      `/${currentLocale}/auth/signup`,
+      `/${currentLocale}/auth`,
+    ]
+
+    const shouldRedirect = authPages.some(
+      (page) => pathname === page || pathname.startsWith(`${page}/`)
+    )
+    const targetPath = `/${currentLocale}/shelters`
+
+    // Only redirect if not already on target path
+    if (shouldRedirect && pathname !== targetPath) {
+      const url = request.nextUrl.clone()
+      url.pathname = targetPath
+      return NextResponse.redirect(url)
+    }
+  }
+
+  // ----------------------
+  // CASE 4: User NOT authenticated
+  // ----------------------
+  if (!user) {
+    const isAuthRoute = pathname.startsWith(`/${currentLocale}/auth`)
+
+    if (pathname !== `/${currentLocale}` && !isAuthRoute) {
+      const url = request.nextUrl.clone()
+      url.pathname = `/${currentLocale}/auth/login`
+      return NextResponse.redirect(url)
+    }
   }
 
   // IMPORTANT: You *must* return the supabaseResponse object as it is.

@@ -3,6 +3,7 @@
 import { createClient } from "@/lib/supabase/client"
 import { JwtPayload } from "@supabase/auth-js"
 import Link from "next/link"
+import { usePathname } from "next/navigation"
 import { useEffect, useState } from "react"
 import { LogoutButton } from "./logout-button"
 import { Button } from "./ui/button"
@@ -10,6 +11,8 @@ import { Button } from "./ui/button"
 export function AuthButton() {
   const supabase = createClient()
   const [user, setUser] = useState<JwtPayload | null>(null)
+  const pathname = usePathname()
+  const locale = pathname.split("/")[1]
 
   useEffect(() => {
     async function getUser() {
@@ -28,10 +31,10 @@ export function AuthButton() {
   ) : (
     <div className="flex gap-2">
       <Button asChild size="sm" variant={"outline"}>
-        <Link href="/auth/login">Sign in</Link>
+        <Link href={`/${locale}/auth/login`}>Sign in</Link>
       </Button>
       <Button asChild size="sm" variant={"default"}>
-        <Link href="/auth/sign-up">Sign up</Link>
+        <Link href={`/${locale}/auth/sign-up`}>Sign up</Link>
       </Button>
     </div>
   )

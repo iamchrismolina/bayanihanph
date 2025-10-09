@@ -1,6 +1,6 @@
 "use client"
 
-import { useAuth } from "@/app/auth-provider"
+import { useAuth } from "@/app/[lang]/auth-provider"
 import { Separator } from "@/components/ui/separator"
 import { createClient } from "@/lib/supabase/client"
 import { ShelterStatus } from "@/types/shelter"

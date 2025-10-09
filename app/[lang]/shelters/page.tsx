@@ -1,6 +1,6 @@
 "use client"
 
-import { useShelters } from "@/app/shelters-provider"
+import { useShelters } from "@/app/[lang]/shelters-provider"
 import {
   Dialog,
   DialogClose,

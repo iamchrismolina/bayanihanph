@@ -3,7 +3,6 @@
 import { createClient } from "@/lib/supabase/client"
 import { type User } from "@/types/user"
 import { createContext, useContext, useEffect, useState } from "react"
-import { toast } from "sonner"
 
 type AuthContext = {
   currentUser?: User | null

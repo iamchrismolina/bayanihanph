@@ -1,5 +1,6 @@
 "use client"
 
+import { useIntl } from "@/app/[lang]/intl-provider"
 import EmergencyResources from "@/components/emergency-dialog"
 import { LoginForm } from "@/components/login-form"
 import { SignUpForm } from "@/components/sign-up-form"
@@ -27,19 +28,21 @@ export default function Home() {
   const [mounted, setMounted] = useState(false)
   const [displayOverlay, setDisplayOverlay] = useState(false)
   const { shelters } = useShelters()
+  const { t } = useIntl()
 
   useEffect(() => {
     setMounted(true)
   }, [])
 
   if (!mounted) return null
+  if (!t) return <div>Loading translations...</div>
 
   return (
     <main className="relative h-screen flex flex-col items-center">
       {/* HEADER */}
       <header className="fixed top-0 left-0 z-[500] w-full bg-white shadow-md p-4 flex flex-col items-center text-center">
         <h1 className="text-xl font-bold text-gray-800">
-          Find & Share Safe Shelters
+          {t.pages.home.header_title}
         </h1>
         <p className="text-gray-600 text-sm">
           Browse, update, or add shelters for the victims.

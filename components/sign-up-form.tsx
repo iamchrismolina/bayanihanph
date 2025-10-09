@@ -1,5 +1,6 @@
 "use client"
 
+import { useIntl } from "@/app/[lang]/intl-provider"
 import { Button } from "@/components/ui/button"
 import {
   Card,
@@ -28,12 +29,16 @@ export function SignUpForm({
   const [isLoading, setIsLoading] = useState(false)
   const router = useRouter()
   const pathname = usePathname()
+  const locale = pathname.split("/")[1]
+  const { t } = useIntl()
 
   const handleSignUp = async (e: React.FormEvent) => {
     e.preventDefault()
     const supabase = createClient()
     setIsLoading(true)
     setError(null)
+
+    if (!t) return <div>Loading translations...</div>
 
     if (password !== repeatPassword) {
       setError("Passwords do not match")
@@ -50,7 +55,7 @@ export function SignUpForm({
         },
       })
       if (error) throw error
-      router.push("/auth/sign-up-success")
+      router.push(`/${locale}/auth/sign-up-success`)
     } catch (error: unknown) {
       setError(error instanceof Error ? error.message : "An error occurred")
     } finally {
@@ -62,8 +67,11 @@ export function SignUpForm({
     <div className={cn("flex flex-col gap-6", className)} {...props}>
       <Card>
         <CardHeader>
-          <button className="self-start" onClick={() => router.push("/")}>
-            {pathname !== "/" && (
+          <button
+            className="self-start"
+            onClick={() => router.push(`/${locale}`)}
+          >
+            {pathname !== `/${locale}` && (
               <ArrowLeft
                 color="white"
                 className="-ml-1 cursor-pointer opacity-20"
@@ -118,7 +126,10 @@ export function SignUpForm({
             </div>
             <div className="mt-4 text-center text-sm">
               Already have an account?{" "}
-              <Link href="/auth/login" className="underline underline-offset-4">
+              <Link
+                href={`/${locale}/auth/login`}
+                className="underline underline-offset-4"
+              >
                 Login
               </Link>
             </div>

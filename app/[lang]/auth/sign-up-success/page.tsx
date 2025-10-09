@@ -8,10 +8,12 @@ import {
   CardTitle,
 } from "@/components/ui/card"
 import { ArrowLeft } from "lucide-react"
-import { useRouter } from "next/navigation"
+import { usePathname, useRouter } from "next/navigation"
 
 export default function Page() {
   const router = useRouter()
+  const pathname = usePathname()
+  const locale = pathname.split("/")[1]
 
   return (
     <div className="flex min-h-svh w-full bg-gray-950 items-center justify-center p-6 md:p-10">
@@ -19,7 +21,10 @@ export default function Page() {
         <div className="flex flex-col gap-6">
           <Card>
             <CardHeader>
-              <button className="self-start" onClick={() => router.push("/")}>
+              <button
+                className="self-start"
+                onClick={() => router.push(`/${locale}`)}
+              >
                 <ArrowLeft
                   color="white"
                   className="-ml-1 cursor-pointer opacity-20"
