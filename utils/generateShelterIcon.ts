@@ -1,13 +1,19 @@
 "use client"
 
 import { type ShelterStatus } from "@/types/shelter"
-import L from "leaflet"
+
+let L: any
+if (typeof window !== "undefined") {
+  L = require("leaflet")
+}
 
 const generateShelterIcon = (
   status: ShelterStatus,
   currentOccupancy: number,
   capacity: number
 ) => {
+  if (!L) return null
+
   const iconProps = {
     OPEN: {
       color: "bg-green-500",
