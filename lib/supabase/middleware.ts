@@ -51,14 +51,27 @@ export async function updateSession(request: NextRequest) {
   // outside
   const { pathname } = request.nextUrl
   const pathnameLocale = pathname.split("/")[1]
-  const currentLocale = locales.includes(pathnameLocale) ? pathnameLocale : "en"
+
+  // ----------------------
+  // CASE 0: Invalid locale → redirect to default locale with same path
+  // ----------------------
+  if (pathnameLocale && !locales.includes(pathnameLocale)) {
+    const url = request.nextUrl.clone()
+    const restOfPath = pathname.split("/").slice(2).join("/")
+    url.pathname = `/ceb-PH${restOfPath ? `/${restOfPath}` : ""}`
+    return NextResponse.redirect(url)
+  }
+
+  const currentLocale = locales.includes(pathnameLocale)
+    ? pathnameLocale
+    : "ceb-PH"
 
   // ----------------------
   // CASE 1: Root "/" → redirect to "/en"
   // ----------------------
   if (pathname === "/") {
     const url = request.nextUrl.clone()
-    url.pathname = "/en"
+    url.pathname = "/ceb-PH"
     return NextResponse.redirect(url)
   }
 

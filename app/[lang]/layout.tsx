@@ -29,14 +29,14 @@ const geistSans = Geist({
 })
 
 export async function generateStaticParams() {
-  return [{ lang: "en" }, { lang: "cebuano" }, { lang: "tagalog" }]
+  return [{ lang: "en-US" }, { lang: "ceb-PH" }, { lang: "fil-PH" }]
 }
 
 export default async function RootLayout({
   params,
   children,
 }: Readonly<{
-  params: Promise<{ lang: "en" | "cebuano" | "tagalog" }>
+  params: Promise<{ lang: "en-US" | "ceb-PH" | "fil-PH" }>
   children: React.ReactNode
 }>) {
   const { lang } = await params

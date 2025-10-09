@@ -19,20 +19,24 @@ interface LanguageSwitcherProps {
 
 export default function LanguageSwitcher({ locales }: LanguageSwitcherProps) {
   const pathname = usePathname()
-  const currentLocale = pathname.split("/")[1] || "en"
+  const pathnameLocale = pathname.split("/")[1]
+
+  const currentLocale = locales.includes(pathnameLocale)
+    ? pathnameLocale
+    : "ceb-PH"
   const [newLocale, setNewLocale] = useState(currentLocale)
 
-  // Map of supported languages
   const languages: Record<string, { language: string; icon: string }> = {
-    en: { language: "English", icon: "us-flag.svg" },
-    cebuano: { language: "Cebuano", icon: "ph-flag.svg" },
-    tagalog: { language: "Filipino", icon: "ph-flag.svg" },
+    "en-US": { language: "English", icon: "us-flag.svg" },
+    "ceb-PH": { language: "Cebuano", icon: "ph-flag.svg" },
+    "fil-PH": { language: "Filipino", icon: "ph-flag.svg" },
   }
 
-  // Replace locale in path while preserving the rest of the URL
+  const currentLanguage = languages[currentLocale] || languages["ceb-PH"]
+
   const getHrefForLocale = (locale: string) => {
     const segments = pathname.split("/")
-    segments[1] = locale // replace locale segment
+    segments[1] = locale
     return segments.join("/") || "/"
   }
 
@@ -49,12 +53,12 @@ export default function LanguageSwitcher({ locales }: LanguageSwitcherProps) {
         >
           <Image
             className="!bg-white max-w-min"
-            src={`/${languages[currentLocale]?.icon || "us-flag.svg"}`}
-            alt={languages[currentLocale]?.language || "English"}
+            src={`/${currentLanguage.icon}`}
+            alt={currentLanguage.language}
             width={24}
             height={24}
           />
-          {languages[currentLocale].language}
+          {currentLanguage.language}
         </Button>
       </DropdownMenuTrigger>
 

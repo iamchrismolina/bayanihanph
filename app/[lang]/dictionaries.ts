@@ -9,18 +9,18 @@ const dictionaries = {
     import("./dictionaries/tagalog.json").then((module) => module.default),
 }
 
-const locales = ["en", "cebuano", "tagalog"]
+const locales = ["en-US", "ceb-PH", "fil-PH"]
 
-type Locale = "en" | "cebuano" | "tagalog"
+type Locale = "en-US" | "ceb-PH" | "fil-PH"
 
 export const getDictionary = async (locale: Locale) => {
-  return locale === "en"
+  return locale === "en-US"
     ? dictionaries.en()
-    : locale === "cebuano"
+    : locale === "ceb-PH"
     ? dictionaries.cebuano()
-    : locale === "tagalog"
+    : locale === "fil-PH"
     ? dictionaries.tagalog()
-    : dictionaries.en()
+    : dictionaries.cebuano()
 }
 
 type Dictionary = typeof en

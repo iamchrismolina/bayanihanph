@@ -87,7 +87,7 @@ export default function Home() {
               </DialogContent>
             </Dialog>
 
-            <LanguageSwitcher locales={["en", "cebuano", "tagalog"]} />
+            <LanguageSwitcher locales={["en-US", "ceb-PH", "fil-PH"]} />
           </div>
         </div>
       </header>
