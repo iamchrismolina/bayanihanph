@@ -1,0 +1,140 @@
+{
+  "commons": {
+    "earthquakes": "linog",
+    "source": "Gikan",
+    "disclaimer": "Pahimangno",
+    "login": "Sulod",
+    "email": "Email",
+    "password": "Password",
+    "sign_in": "Sulod",
+    "sign_up": "Pagparehistro",
+    "logout": "Gawas",
+    "address": "Address",
+    "status": "Kahimtang",
+    "open": "Abli",
+    "maintenance": "Ayuhon",
+    "closed": "Sirado",
+    "capacity": "Kapunoan",
+    "description": "Deskripsyon",
+    "submit": "Ipadala",
+    "verified": "Nasuta",
+    "unverified": "Wala pa masuta",
+    "occupancy": "Mga nagpuyo",
+    "note": "Nota",
+    "confirmations": "mga suporta",
+    "confirm": "Suporta"
+  },
+  "layouts": {},
+  "pages": {
+    "home": {
+      "header_title": "Pangitaa ug Ipaambit ang Luwas nga Evacuation Center",
+      "header_description": "Tan-awa, usba, o dugangi ang mga evacuation center para sa mga biktima.",
+      "dialog_signin": "Sulod",
+      "dialog_signup": "Pagparehistro"
+    },
+    "shelters": {
+      "toggle_off_set_location": "Hunong ang pag-set sa lokasyon",
+      "toggle_on_set_location": "I-on ang pag-set sa lokasyon",
+      "add_new_shelter_title": "Idugang bag-ong evacuation center",
+      "add_new_shelter_description": "Ihatag ang detalye aron ang uban makakita ug makagamit sa maong dapit."
+    },
+    "auth": {
+      "signUpSuccess": {
+        "title": "Salamat sa pagparehistro!",
+        "description": "Tan-awa ang imong email para kumpirma",
+        "message": "Nalampuson ka nga nakaparehistro. Palihug tan-awa ang imong email aron makumpirma ang imong account una ka mosulod."
+      },
+      "error": {
+        "title": "Pasensya, naay sayop.",
+        "code_error": "Error code: ",
+        "unspecified_error": "Walay klarong sayop nga nahitabo."
+      }
+    }
+  },
+  "components": {
+    "shelterForm": {
+      "shelter_name_label": "Ngalan sa Evacuation Center",
+      "shelter_name_placeholder": "Pananglitan: Barangay Hall",
+      "address_placeholder": "123 Main Street, Dakbayan",
+      "select_shelter_status_placeholder": "Pilia ang kahimtang sa center",
+      "capacity_description": "Maximum nga gidaghanon sa tawo nga puwede moangkon",
+      "current_occupants_label": "Mga tawo nga naa karon",
+      "current_occupants_description": "Mga tawo nga sulod na",
+      "description_placeholder": "Mga nota, impormasyon sa tigbantay, contact number, kahimtang...",
+      "confirm_dialog_title": "Ipaambit ba nimo kini nga dapit sa komunidad?",
+      "confirm_dialog_description": "Sa imong pagdugang ani, makatabang ka nga makapangita ug kasandigan ang atong silingan panahon sa kalisdanan. Pwede ra nimo usbon o tangtangon unya.",
+      "confirm_dialog_cancel": "Dili pa",
+      "confirm_dialog_action": "Oo, ipaambit kini"
+    },
+    "emergencyDialog": {
+      "trigger_button": "Mga Emergency Resources",
+      "title": "Mga Emergency Resources",
+      "description": "Dali nga access sa importante nga impormasyon panahon sa emerhensya",
+      "hotlines_title": "Mga Hotline",
+      "emergency_number_label": "Emergency (Pulis/Ambulansya/Rescue):",
+      "red_cross_label": "Philippine Red Cross Cebu:",
+      "source_label": "Gikan:",
+      "last_verified_label": "Katapusan nasuta: ",
+      "fire_dept_label": "Bumbero (kon naay sunog):",
+      "nearest_shelters_title": "Pinakadool nga Evacuation Center",
+      "nearest_shelters_description": "Nagpakita sa 3 pinakadool nga center (demo pa lang):",
+      "feature_not_implemented": "Wala pa kini magamit...",
+      "actual_shelter_data_note": "*Tinuod nga datos sa mga center gikan sa local nga opisyal sa umaabot nga update.",
+      "safety_guide_title": "Dali nga Giya sa Kaluwasan Panahon sa Linog",
+      "safety_guide_item_1": "Luhod, Tabon, Ug Pugong",
+      "safety_guide_item_1_2": "samtang nag-uyog.",
+      "safety_guide_item_2": "Likay sa mga bintana ug bug-at nga butang.",
+      "safety_guide_item_3": "Ayaw gamita ang elevator.",
+      "safety_guide_item_4": "Human sa pag-uyog, balhin sa lapad nga lugar nga layo sa mga building.",
+      "safety_guide_item_5": "Tan-awa kon adunay naangol, sunog, o gas leak una molakaw.",
+      "safety_guide_item_6": "Adto sa mga gitudlo nga evacuation center ug sunod sa lokal nga opisyal.",
+      "disclaimer_text": "Amoang paningkamotan nga husto ang mga numero sa kontak. Pwede kini mausab panahon sa kalamidad. Kon nagduha-duha, tawag dayon sa",
+      "disclaimer_text_2": "o sa imong lokal nga opisina. Palihug ireport ang sayop aron matabangan mi nga mapauswag."
+    },
+    "popupCustom": {
+      "confirm_shelter_title": "Suportahi kini nga center?",
+      "confirm_shelter_description": "Sa imong suporta, masaligan sa komunidad nga luwas ug magamit kini. Ang imong pagtabang dako ug epekto.",
+      "cancel_button": "Kanselahon",
+      "add_support_button": "Idugang akong suporta"
+    },
+    "loginForm": {
+      "successfully_logged_in": "Nakasulod ka na",
+      "description": "Ibutang ang imong email aron makasulod sa imong account",
+      "forgot_password_link": "Nakalimot ka sa password?",
+      "logging_in_button": "Nag-login...",
+      "no_account_text": "Wala pa kay account?"
+    },
+    "signUpForm": {
+      "passwords_do_not_match": "Dili magkapareho ang password",
+      "description": "Paghimo ug bag-ong account",
+      "repeat_password_label": "Usba ang Password",
+      "creating_account_button": "Nagbuhat ug account...",
+      "already_have_account_text": "Naa na kay account?"
+    },
+    "logoutButton": {
+      "success_message": "Nakahawa ka na"
+    },
+    "authButton": {
+      "greeting": "Hoy,"
+    },
+    "updatePasswordForm": {
+      "title": "I-reset ang imong Password",
+      "description": "Ibutang ang bag-ong password sa ubos.",
+      "new_password_label": "Bag-ong password",
+      "new_password_placeholder": "Bag-ong password",
+      "saving_button": "Nag-save...",
+      "save_new_password_button": "I-save ang bag-ong password"
+    },
+    "forgotPasswordForm": {
+      "check_your_email_title": "Tan-awa ang imong Email",
+      "password_reset_instructions_sent_description": "Gi-send na ang instruksyon para reset",
+      "password_reset_email_message": "Kon nagparehistro ka gamit ang email ug password, makadawat ka ug reset email.",
+      "reset_your_password_title": "I-reset ang imong Password",
+      "reset_password_description": "Ibutang ang imong email ug ipadala namo ang link para reset",
+      "sending_button": "Nagpadala...",
+      "send_reset_email_button": "Ipadala ang reset email",
+      "already_have_account_text": "Naa na kay account?"
+    }
+  },
+  "errors": {}
+}

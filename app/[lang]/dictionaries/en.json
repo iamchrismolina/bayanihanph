@@ -1,0 +1,140 @@
+{
+  "commons": {
+    "earthquakes": "earthquakes",
+    "source": "Source",
+    "disclaimer": "Disclaimer",
+    "login": "Login",
+    "email": "Email",
+    "password": "Password",
+    "sign_in": "Sign in",
+    "sign_up": "Sign up",
+    "logout": "Logout",
+    "address": "Address",
+    "status": "Status",
+    "open": "Open",
+    "maintenance": "Maintenance",
+    "closed": "Closed",
+    "capacity": "Capacity",
+    "description": "Description",
+    "submit": "Submit",
+    "verified": "Verified",
+    "unverified": "Unverified",
+    "occupancy": "Occupancy",
+    "note": "Note",
+    "confirmations": "confirmations",
+    "confirm": "Confirm"
+  },
+  "layouts": {},
+  "pages": {
+    "home": {
+      "header_title": "Find & Share Safe Shelters",
+      "header_description": "Browse, update, or add shelters for the victims.",
+      "dialog_signin": "Sign in",
+      "dialog_signup": "Sign up"
+    },
+    "shelters": {
+      "toggle_off_set_location": "Toggle off set Location",
+      "toggle_on_set_location": "Toggle on set location",
+      "add_new_shelter_title": "Add new shelter",
+      "add_new_shelter_description": "Provide the details below so others can find and use this shelter."
+    },
+    "auth": {
+      "signUpSuccess": {
+        "title": "Thank you for signing up!",
+        "description": "Check your email to confirm",
+        "message": "You've successfully signed up. Please check your email to confirm your account before signing in."
+      },
+      "error": {
+        "title": "Sorry, something went wrong.",
+        "code_error": "Code error: ",
+        "unspecified_error": "An unspecified error occurred."
+      }
+    }
+  },
+  "components": {
+    "shelterForm": {
+      "shelter_name_label": "Shelter Name",
+      "shelter_name_placeholder": "Ex. Barangay Hall",
+      "address_placeholder": "123 Main Street, City",
+      "select_shelter_status_placeholder": "Select shelter status",
+      "capacity_description": "Maximum number of people the shelter can hold",
+      "current_occupants_label": "Current Occupants",
+      "current_occupants_description": "People currently inside",
+      "description_placeholder": "Notes, caretaker info, contact no., conditions...",
+      "confirm_dialog_title": "Share this shelter with the community?",
+      "confirm_dialog_description": "By adding this shelter, you help neighbors find a safe place during emergencies. You can edit or remove it later if needed.",
+      "confirm_dialog_cancel": "Not yet",
+      "confirm_dialog_action": "Yes, share shelter"
+    },
+    "emergencyDialog": {
+      "trigger_button": "Emergency Resources",
+      "title": "Emergency Resources",
+      "description": "Quick access to critical information during",
+      "hotlines_title": "Hotlines",
+      "emergency_number_label": "Emergency (Police/Ambulance/Rescue):",
+      "red_cross_label": "Philippine Red Cross Cebu:",
+      "source_label": "Source:",
+      "last_verified_label": "Last verified: ",
+      "fire_dept_label": "Fire Dept (in case of fires):",
+      "nearest_shelters_title": "Nearest Shelters",
+      "nearest_shelters_description": "Showing 3 nearest shelters (demo only):",
+      "feature_not_implemented": "Feature to be implemented...",
+      "actual_shelter_data_note": "*Actual shelter data will be loaded from local authorities in future updates.",
+      "safety_guide_title": "Quick Earthquake Safety Guide",
+      "safety_guide_item_1": "Drop, Cover, Hold On",
+      "safety_guide_item_1_2": "during shaking.",
+      "safety_guide_item_2": "Stay away from windows and heavy objects.",
+      "safety_guide_item_3": "Do not use elevators.",
+      "safety_guide_item_4": "After shaking stops, move to an open area away from buildings.",
+      "safety_guide_item_5": "Check for injuries, fire, or gas leaks before leaving.",
+      "safety_guide_item_6": "Head to designated shelters and follow local officials.",
+      "disclaimer_text": "We do our best to keep emergency contact details accurate. Numbers may change during disasters. If in doubt, call",
+      "disclaimer_text_2": "or your local authorities. Please report incorrect information to help us improve."
+    },
+    "popupCustom": {
+      "confirm_shelter_title": "Confirm this shelter?",
+      "confirm_shelter_description": "By confirming, you help the community trust this shelter as safe and available. Your support makes a difference.",
+      "cancel_button": "cancel",
+      "add_support_button": "Add my support"
+    },
+    "loginForm": {
+      "successfully_logged_in": "Successfully logged in",
+      "description": "Enter your email below to login to your account",
+      "forgot_password_link": "Forgot your password?",
+      "logging_in_button": "Logging in...",
+      "no_account_text": "Don't have an account?"
+    },
+    "signUpForm": {
+      "passwords_do_not_match": "Passwords do not match",
+      "description": "Create a new account",
+      "repeat_password_label": "Repeat Password",
+      "creating_account_button": "Creating an account...",
+      "already_have_account_text": "Already have an account?"
+    },
+    "logoutButton": {
+      "success_message": "Successfully logged out"
+    },
+    "authButton": {
+      "greeting": "Hey,"
+    },
+    "updatePasswordForm": {
+      "title": "Reset Your Password",
+      "description": "Please enter your new password below.",
+      "new_password_label": "New password",
+      "new_password_placeholder": "New password",
+      "saving_button": "Saving...",
+      "save_new_password_button": "Save new password"
+    },
+    "forgotPasswordForm": {
+      "check_your_email_title": "Check Your Email",
+      "password_reset_instructions_sent_description": "Password reset instructions sent",
+      "password_reset_email_message": "If you registered using your email and password, you will receive a password reset email.",
+      "reset_your_password_title": "Reset Your Password",
+      "reset_password_description": "Type in your email and we'll send you a link to reset your password",
+      "sending_button": "Sending...",
+      "send_reset_email_button": "Send reset email",
+      "already_have_account_text": "Already have an account?"
+    }
+  },
+  "errors": {}
+}

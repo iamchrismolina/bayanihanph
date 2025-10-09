@@ -1,0 +1,140 @@
+{
+  "commons": {
+    "earthquakes": "Lindol",
+    "source": "Pinagmulan",
+    "disclaimer": "Paalaala",
+    "login": "Mag-login",
+    "email": "Email",
+    "password": "Password",
+    "sign_in": "Mag-sign in",
+    "sign_up": "Mag-sign up",
+    "logout": "Mag-logout",
+    "address": "Address",
+    "status": "Katayuan",
+    "open": "Bukas",
+    "maintenance": "May Pagkukumpuni",
+    "closed": "Sarado",
+    "capacity": "Kapasidad",
+    "description": "Paglalarawan",
+    "submit": "Isumite",
+    "verified": "Napatunayan",
+    "unverified": "Hindi pa napatunayan",
+    "occupancy": "Dami ng tao",
+    "note": "Tala",
+    "confirmations": "Mga kumpirmasyon",
+    "confirm": "Kumpirmahin"
+  },
+  "layouts": {},
+  "pages": {
+    "home": {
+      "header_title": "Maghanap at Magbahagi ng Ligtas na Silungan",
+      "header_description": "Mag-browse, mag-update, o magdagdag ng mga silungan para sa mga biktima.",
+      "dialog_signin": "Mag-sign in",
+      "dialog_signup": "Mag-sign up"
+    },
+    "shelters": {
+      "toggle_off_set_location": "I-off ang pagtatakda ng lokasyon",
+      "toggle_on_set_location": "I-on ang pagtatakda ng lokasyon",
+      "add_new_shelter_title": "Magdagdag ng bagong silungan",
+      "add_new_shelter_description": "Ibigay ang mga detalye sa ibaba para makita at magamit ng iba ang silungan na ito."
+    },
+    "auth": {
+      "signUpSuccess": {
+        "title": "Salamat sa pag-sign up!",
+        "description": "Suriin ang iyong email para makumpirma",
+        "message": "Matagumpay kang nakapag-sign up. Mangyaring tingnan ang iyong email upang kumpirmahin ang iyong account bago mag-sign in."
+      },
+      "error": {
+        "title": "Paumanhin, may nangyaring mali.",
+        "code_error": "Error code: ",
+        "unspecified_error": "May hindi matukoy na pagkakamali."
+      }
+    }
+  },
+  "components": {
+    "shelterForm": {
+      "shelter_name_label": "Pangalan ng Silungan",
+      "shelter_name_placeholder": "Hal. Barangay Hall",
+      "address_placeholder": "123 Main Street, Lungsod",
+      "select_shelter_status_placeholder": "Piliin ang katayuan ng silungan",
+      "capacity_description": "Pinakamataas na bilang ng tao na maaaring pumasok sa silungan",
+      "current_occupants_label": "Kasalukuyang Nakatira",
+      "current_occupants_description": "Mga taong kasalukuyang nasa loob",
+      "description_placeholder": "Mga tala, impormasyon ng tagapangalaga, contact number, kondisyon...",
+      "confirm_dialog_title": "Ibahagi ba ang silungan na ito sa komunidad?",
+      "confirm_dialog_description": "Sa pagdagdag ng silungan, tinutulungan mong makahanap ng ligtas na lugar ang kapitbahay sa oras ng emerhensya. Maaari mo itong baguhin o tanggalin mamaya kung kinakailangan.",
+      "confirm_dialog_cancel": "Hindi pa",
+      "confirm_dialog_action": "Oo, ibahagi ang silungan"
+    },
+    "emergencyDialog": {
+      "trigger_button": "Mga Pang-emergency na Resources",
+      "title": "Mga Pang-emergency na Resources",
+      "description": "Mabilisang access sa mahahalagang impormasyon tuwing",
+      "hotlines_title": "Mga Hotline",
+      "emergency_number_label": "Emergency (Pulis/Ambulansya/Rescue):",
+      "red_cross_label": "Philippine Red Cross Cebu:",
+      "source_label": "Pinagmulan:",
+      "last_verified_label": "Huling napatunayan: ",
+      "fire_dept_label": "Bumbero (kung may sunog):",
+      "nearest_shelters_title": "Malalapit na Silungan",
+      "nearest_shelters_description": "Ipinapakita ang 3 pinakamalapit na silungan (demo lang):",
+      "feature_not_implemented": "Feature na ipapatupad pa...",
+      "actual_shelter_data_note": "*Ang aktwal na datos ng silungan ay kukunin mula sa mga lokal na awtoridad sa mga susunod na update.",
+      "safety_guide_title": "Mabilisang Gabay sa Kaligtasan sa Lindol",
+      "safety_guide_item_1": "Dapa, Takip, Kapit",
+      "safety_guide_item_1_2": "habang lumilindol.",
+      "safety_guide_item_2": "Lumayo sa mga bintana at mabibigat na bagay.",
+      "safety_guide_item_3": "Huwag gumamit ng elevator.",
+      "safety_guide_item_4": "Pagkatapos ng lindol, pumunta sa bukas na lugar na malayo sa mga gusali.",
+      "safety_guide_item_5": "Suriin kung may nasugatan, sunog, o tagas ng gas bago lumabas.",
+      "safety_guide_item_6": "Pumunta sa mga itinalagang silungan at sundin ang mga lokal na opisyal.",
+      "disclaimer_text": "Ginagawa namin ang aming makakaya upang manatiling tama ang mga emergency contact. Maaring magbago ang mga numero sa oras ng kalamidad. Kung may alinlangan, tumawag sa",
+      "disclaimer_text_2": "o sa inyong lokal na awtoridad. Mangyaring ireport ang maling impormasyon upang matulungan kaming mag-improve."
+    },
+    "popupCustom": {
+      "confirm_shelter_title": "Kumpirmahin ba ang silungan na ito?",
+      "confirm_shelter_description": "Sa pagkumpirma, natutulungan mong magtiwala ang komunidad na ligtas at bukas ang silungan na ito. Malaking bagay ang iyong suporta.",
+      "cancel_button": "Kanselahin",
+      "add_support_button": "Idagdag ang aking suporta"
+    },
+    "loginForm": {
+      "successfully_logged_in": "Matagumpay na naka-login",
+      "description": "Ilagay ang iyong email sa ibaba upang makapag-login sa iyong account",
+      "forgot_password_link": "Nakalimutan ang password?",
+      "logging_in_button": "Nagla-login...",
+      "no_account_text": "Wala pang account?"
+    },
+    "signUpForm": {
+      "passwords_do_not_match": "Hindi tugma ang mga password",
+      "description": "Gumawa ng bagong account",
+      "repeat_password_label": "Ulitin ang Password",
+      "creating_account_button": "Gumagawa ng account...",
+      "already_have_account_text": "May account na?"
+    },
+    "logoutButton": {
+      "success_message": "Matagumpay na naka-logout"
+    },
+    "authButton": {
+      "greeting": "Kamusta,"
+    },
+    "updatePasswordForm": {
+      "title": "I-reset ang Iyong Password",
+      "description": "Mangyaring ilagay ang bago mong password sa ibaba.",
+      "new_password_label": "Bagong password",
+      "new_password_placeholder": "Bagong password",
+      "saving_button": "Nagse-save...",
+      "save_new_password_button": "I-save ang bagong password"
+    },
+    "forgotPasswordForm": {
+      "check_your_email_title": "Suriin ang Iyong Email",
+      "password_reset_instructions_sent_description": "Naipadala ang mga tagubilin sa pag-reset ng password",
+      "password_reset_email_message": "Kung nagparehistro ka gamit ang iyong email at password, makakatanggap ka ng email para i-reset ang iyong password.",
+      "reset_your_password_title": "I-reset ang Iyong Password",
+      "reset_password_description": "I-type ang iyong email at padadalhan ka namin ng link para i-reset ang iyong password",
+      "sending_button": "Nagpapadala...",
+      "send_reset_email_button": "Ipadala ang reset email",
+      "already_have_account_text": "May account na?"
+    }
+  },
+  "errors": {}
+}
