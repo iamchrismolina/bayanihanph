@@ -3,6 +3,7 @@
 import "leaflet/dist/leaflet.css"
 import dynamic from "next/dynamic"
 import { useEffect, useState } from "react"
+import { ZoomControl } from "react-leaflet"
 
 const MapContainer = dynamic(
   () => import("react-leaflet").then((mod) => mod.MapContainer),
@@ -40,8 +41,10 @@ export default function Map({ children }: MapProps) {
       ]}
       maxBoundsViscosity={1.0}
       scrollWheelZoom={true}
+      zoomControl={false}
       className="h-screen"
     >
+      <ZoomControl position="bottomleft" />
       <TileLayer
         attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
         url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"

@@ -1,5 +1,6 @@
 "use client"
 
+import { useIntl } from "@/app/[lang]/intl-provider"
 import { Button } from "@/components/ui/button"
 import { createClient } from "@/lib/supabase/client"
 import { usePathname, useRouter } from "next/navigation"
@@ -9,13 +10,16 @@ export function LogoutButton() {
   const router = useRouter()
   const pathname = usePathname()
   const locale = pathname.split("/")[1]
+  const { t } = useIntl()
+
+  if (!t) return <div>Loading Translations...</div>
 
   const logout = async () => {
     const supabase = createClient()
     await supabase.auth.signOut()
-    toast.success("Successfully logged out")
+    toast.success(`${t.components.logoutButton.success_message}`)
     router.push(`/${locale}`)
   }
 
-  return <Button onClick={logout}>Logout</Button>
+  return <Button onClick={logout}>{t.commons.logout}</Button>
 }

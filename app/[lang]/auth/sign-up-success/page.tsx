@@ -1,5 +1,6 @@
 "use client"
 
+import { useIntl } from "@/app/[lang]/intl-provider"
 import {
   Card,
   CardContent,
@@ -14,6 +15,9 @@ export default function Page() {
   const router = useRouter()
   const pathname = usePathname()
   const locale = pathname.split("/")[1]
+  const { t } = useIntl()
+
+  if (!t) return <div>Loading Translations...</div>
 
   return (
     <div className="flex min-h-svh w-full bg-gray-950 items-center justify-center p-6 md:p-10">
@@ -31,14 +35,15 @@ export default function Page() {
                 />
               </button>
               <CardTitle className="text-2xl">
-                Thank you for signing up!
+                {t.pages.auth.signUpSuccess.title}
               </CardTitle>
-              <CardDescription>Check your email to confirm</CardDescription>
+              <CardDescription>
+                {t.pages.auth.signUpSuccess.description}
+              </CardDescription>
             </CardHeader>
             <CardContent>
               <p className="text-sm text-muted-foreground">
-                You&apos;ve successfully signed up. Please check your email to
-                confirm your account before signing in.
+                {t.pages.auth.signUpSuccess.message}
               </p>
             </CardContent>
           </Card>

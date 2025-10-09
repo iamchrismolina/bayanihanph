@@ -1,6 +1,7 @@
 "use client"
 
 import { useAuth } from "@/app/[lang]/auth-provider"
+import { useIntl } from "@/app/[lang]/intl-provider"
 import { Separator } from "@/components/ui/separator"
 import { createClient } from "@/lib/supabase/client"
 import { ShelterStatus } from "@/types/shelter"
@@ -44,6 +45,9 @@ export default function PopupCustom({
   const [displayConfirmModal, setDisplayConfirmModal] = useState(false)
   const supabase = createClient()
   const { currentUser } = useAuth()
+  const { t } = useIntl()
+
+  if (!t) return <div>Loading Translations...</div>
 
   async function confirmShelter(shelterId: string, userId: string) {
     const { error } = await supabase
@@ -99,11 +103,13 @@ export default function PopupCustom({
             <h3 className="font-bold text-base">{name}</h3>
             {isVerified ? (
               <span className="flex items-center text-green-600 text-xs font-semibold gap-1">
-                <CheckCircle className="text-green-600" size={14} /> Verified
+                <CheckCircle className="text-green-600" size={14} />{" "}
+                {t.commons.verified}
               </span>
             ) : (
               <span className="flex items-center text-gray-500 text-xs gap-1">
-                <AlertCircle className="text-yellow-600" size={14} /> Unverified
+                <AlertCircle className="text-yellow-600" size={14} />{" "}
+                {t.commons.unverified}
               </span>
             )}
           </div>
@@ -114,7 +120,7 @@ export default function PopupCustom({
           {/* Status and occupancy */}
           <div className="space-y-1">
             <p>
-              <span className="font-semibold">Status:</span>{" "}
+              <span className="font-semibold">{t.commons.status}:</span>{" "}
               <span
                 className={`px-2 py-0.5 rounded text-white text-xs ${
                   status === "OPEN"
@@ -128,7 +134,7 @@ export default function PopupCustom({
               </span>
             </p>
             <p>
-              <span className="font-semibold">Occupancy:</span>{" "}
+              <span className="font-semibold">{t.commons.occupancy}:</span>{" "}
               {currentOccupancy} / {capacity}
             </p>
             <div className="w-full bg-gray-200 rounded-full h-2">
@@ -147,7 +153,8 @@ export default function PopupCustom({
           {/* Optional description */}
           {description && (
             <p className="mt-2 text-gray-700 text-sm">
-              <span className="font-semibold">Note:</span> {description}
+              <span className="font-semibold">{t.commons.note}:</span>{" "}
+              {description}
             </p>
           )}
 
@@ -155,18 +162,20 @@ export default function PopupCustom({
           <div className="flex items-center justify-between mt-2">
             <div className="flex items-center gap-1 text-xs text-gray-600">
               <ThumbsUp size={14} className="text-blue-500" />
-              <span>{localConfirmations} confirmations</span>
+              <span>
+                {localConfirmations} {t.commons.confirmations}
+              </span>
             </div>
             {currentUser && publicId ? (
               <button
                 onClick={() => setDisplayConfirmModal(true)}
                 className="px-2 py-1 rounded bg-blue-500 text-white text-xs hover:bg-blue-600"
               >
-                Confirm
+                {t.commons.confirm}
               </button>
             ) : (
               <button className="px-2 py-1 rounded bg-muted-foreground text-white text-xs">
-                Confirm
+                {t.commons.confirm}
               </button>
             )}
           </div>
@@ -204,10 +213,10 @@ export default function PopupCustom({
         <AlertButton
           dialogOpen={displayConfirmModal}
           dialogOpenChange={setDisplayConfirmModal}
-          title="Confirm this shelter?"
-          description="By confirming, you help the community trust this shelter as safe and available. Your support makes a difference."
-          cancelText="cancel"
-          actionText="Add my support"
+          title={t.components.popupCustom.confirm_shelter_title}
+          description={t.components.popupCustom.confirm_shelter_description}
+          cancelText={t.components.popupCustom.cancel_button}
+          actionText={t.components.popupCustom.add_support_button}
           action={() => toggleConfirmation(publicId, currentUser.id)}
         />
       )}

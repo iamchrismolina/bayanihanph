@@ -1,5 +1,6 @@
 "use client"
 
+import { useIntl } from "@/app/[lang]/intl-provider"
 import { useShelters } from "@/app/[lang]/shelters-provider"
 import {
   Dialog,
@@ -44,6 +45,9 @@ export default function ShelterPage() {
   const [longitude, setLongitude] = useState(0)
 
   const { shelters } = useShelters()
+  const { t } = useIntl()
+
+  if (!t) return <div>Loading Translations...</div>
 
   const handleKeyboardEvent = (key: string): void => {
     if (key.toLocaleLowerCase() === "escape") {
@@ -99,8 +103,8 @@ export default function ShelterPage() {
             onClick={() => setIsEnableMarker((prev) => !prev)}
           >
             {isEnableMarker
-              ? "Toggle off set Location"
-              : "Toggle on set location"}
+              ? `${t.pages.shelters.toggle_off_set_location}`
+              : `${t.pages.shelters.toggle_on_set_location}`}
           </button>
         </footer>
       </div>
@@ -114,10 +118,10 @@ export default function ShelterPage() {
           </DialogClose>
           <DialogHeader className="!p-0 !m-0">
             <DialogTitle className="!p-0 self-center text-2xl font-semibold text-black">
-              Add new shelter
+              {t.pages.shelters.add_new_shelter_title}
             </DialogTitle>
             <DialogDescription className="self-center text-base font-normal text-muted-foreground">
-              Provide the details below so others can find and use this shelter.
+              {t.pages.shelters.add_new_shelter_description}
             </DialogDescription>
           </DialogHeader>
           <ShelterForm

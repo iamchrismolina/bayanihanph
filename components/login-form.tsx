@@ -1,5 +1,6 @@
 "use client"
 
+import { useIntl } from "@/app/[lang]/intl-provider"
 import { Button } from "@/components/ui/button"
 import {
   Card,
@@ -29,6 +30,9 @@ export function LoginForm({
   const router = useRouter()
   const pathname = usePathname()
   const locale = pathname.split("/")[1]
+  const { t } = useIntl()
+
+  if (!t) return <div>Loading Translations...</div>
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -44,7 +48,7 @@ export function LoginForm({
       if (error) throw error
       // Update this route to redirect to an authenticated route. The user already has an active session.
 
-      toast.success("Successfully logged in")
+      toast.success(`${t.components.loginForm.successfully_logged_in}`)
       router.push(`/${locale}/shelters`)
     } catch (error: unknown) {
       setError(error instanceof Error ? error.message : "An error occurred")
@@ -69,16 +73,16 @@ export function LoginForm({
               />
             )}
           </button>
-          <CardTitle className="text-2xl">Login</CardTitle>
+          <CardTitle className="text-2xl">{t.commons.login}</CardTitle>
           <CardDescription>
-            Enter your email below to login to your account
+            {t.components.loginForm.description}
           </CardDescription>
         </CardHeader>
         <CardContent>
           <form onSubmit={handleLogin}>
             <div className="flex flex-col gap-6">
               <div className="grid gap-2">
-                <Label htmlFor="email">Email</Label>
+                <Label htmlFor="email">{t.commons.email}</Label>
                 <Input
                   id="email"
                   type="email"
@@ -90,12 +94,12 @@ export function LoginForm({
               </div>
               <div className="grid gap-2">
                 <div className="flex items-center">
-                  <Label htmlFor="password">Password</Label>
+                  <Label htmlFor="password">{t.commons.password}</Label>
                   <Link
                     href={`/${locale}/auth/forgot-password`}
                     className="ml-auto inline-block text-sm underline-offset-4 hover:underline"
                   >
-                    Forgot your password?
+                    {t.components.loginForm.forgot_password_link}
                   </Link>
                 </div>
                 <Input
@@ -108,16 +112,18 @@ export function LoginForm({
               </div>
               {error && <p className="text-sm text-red-500">{error}</p>}
               <Button type="submit" className="w-full" disabled={isLoading}>
-                {isLoading ? "Logging in..." : "Login"}
+                {isLoading
+                  ? `${t.components.loginForm.logging_in_button}`
+                  : "Login"}
               </Button>
             </div>
             <div className="mt-4 text-center text-sm">
-              Don&apos;t have an account?{" "}
+              {t.components.loginForm.no_account_text}{" "}
               <Link
                 href={`/${locale}/auth/sign-up`}
                 className="underline underline-offset-4"
               >
-                Sign up
+                {t.commons.sign_up}
               </Link>
             </div>
           </form>

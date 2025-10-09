@@ -32,16 +32,16 @@ export function SignUpForm({
   const locale = pathname.split("/")[1]
   const { t } = useIntl()
 
+  if (!t) return <div>Loading Translations...</div>
+
   const handleSignUp = async (e: React.FormEvent) => {
     e.preventDefault()
     const supabase = createClient()
     setIsLoading(true)
     setError(null)
 
-    if (!t) return <div>Loading translations...</div>
-
     if (password !== repeatPassword) {
-      setError("Passwords do not match")
+      setError(`${t.components.signUpForm.passwords_do_not_match}`)
       setIsLoading(false)
       return
     }
@@ -78,14 +78,16 @@ export function SignUpForm({
               />
             )}
           </button>
-          <CardTitle className="text-2xl">Sign up</CardTitle>
-          <CardDescription>Create a new account</CardDescription>
+          <CardTitle className="text-2xl">{t.commons.sign_up}</CardTitle>
+          <CardDescription>
+            {t.components.signUpForm.description}
+          </CardDescription>
         </CardHeader>
         <CardContent>
           <form onSubmit={handleSignUp}>
             <div className="flex flex-col gap-6">
               <div className="grid gap-2">
-                <Label htmlFor="email">Email</Label>
+                <Label htmlFor="email">{t.commons.email}</Label>
                 <Input
                   id="email"
                   type="email"
@@ -97,7 +99,7 @@ export function SignUpForm({
               </div>
               <div className="grid gap-2">
                 <div className="flex items-center">
-                  <Label htmlFor="password">Password</Label>
+                  <Label htmlFor="password">{t.commons.password}</Label>
                 </div>
                 <Input
                   id="password"
@@ -109,7 +111,9 @@ export function SignUpForm({
               </div>
               <div className="grid gap-2">
                 <div className="flex items-center">
-                  <Label htmlFor="repeat-password">Repeat Password</Label>
+                  <Label htmlFor="repeat-password">
+                    {t.components.signUpForm.repeat_password_label}
+                  </Label>
                 </div>
                 <Input
                   id="repeat-password"
@@ -121,16 +125,18 @@ export function SignUpForm({
               </div>
               {error && <p className="text-sm text-red-500">{error}</p>}
               <Button type="submit" className="w-full" disabled={isLoading}>
-                {isLoading ? "Creating an account..." : "Sign up"}
+                {isLoading
+                  ? `${t.components.signUpForm.creating_account_button}`
+                  : `${t.commons.sign_up}`}
               </Button>
             </div>
             <div className="mt-4 text-center text-sm">
-              Already have an account?{" "}
+              {t.components.signUpForm.already_have_account_text}{" "}
               <Link
                 href={`/${locale}/auth/login`}
                 className="underline underline-offset-4"
               >
-                Login
+                {t.commons.login}
               </Link>
             </div>
           </form>

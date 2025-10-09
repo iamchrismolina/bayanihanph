@@ -1,5 +1,6 @@
 "use client"
 
+import { useIntl } from "@/app/[lang]/intl-provider"
 import { Button } from "@/components/ui/button"
 import {
   Card,
@@ -26,6 +27,9 @@ export function ForgotPasswordForm({
   const [isLoading, setIsLoading] = useState(false)
   const pathname = usePathname()
   const locale = pathname.split("/")[1]
+  const { t } = useIntl()
+
+  if (!t) return <div>Loading Translations...</div>
 
   const handleForgotPassword = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -52,30 +56,37 @@ export function ForgotPasswordForm({
       {success ? (
         <Card>
           <CardHeader>
-            <CardTitle className="text-2xl">Check Your Email</CardTitle>
-            <CardDescription>Password reset instructions sent</CardDescription>
+            <CardTitle className="text-2xl">
+              {t.components.forgotPasswordForm.check_your_email_title}
+            </CardTitle>
+            <CardDescription>
+              {
+                t.components.forgotPasswordForm
+                  .password_reset_instructions_sent_description
+              }
+            </CardDescription>
           </CardHeader>
           <CardContent>
             <p className="text-sm text-muted-foreground">
-              If you registered using your email and password, you will receive
-              a password reset email.
+              {t.components.forgotPasswordForm.password_reset_email_message}
             </p>
           </CardContent>
         </Card>
       ) : (
         <Card>
           <CardHeader>
-            <CardTitle className="text-2xl">Reset Your Password</CardTitle>
+            <CardTitle className="text-2xl">
+              {t.components.forgotPasswordForm.reset_your_password_title}
+            </CardTitle>
             <CardDescription>
-              Type in your email and we&apos;ll send you a link to reset your
-              password
+              {t.components.forgotPasswordForm.reset_password_description}
             </CardDescription>
           </CardHeader>
           <CardContent>
             <form onSubmit={handleForgotPassword}>
               <div className="flex flex-col gap-6">
                 <div className="grid gap-2">
-                  <Label htmlFor="email">Email</Label>
+                  <Label htmlFor="email">{t.commons.email}</Label>
                   <Input
                     id="email"
                     type="email"
@@ -87,16 +98,18 @@ export function ForgotPasswordForm({
                 </div>
                 {error && <p className="text-sm text-red-500">{error}</p>}
                 <Button type="submit" className="w-full" disabled={isLoading}>
-                  {isLoading ? "Sending..." : "Send reset email"}
+                  {isLoading
+                    ? `${t.components.forgotPasswordForm.sending_button}`
+                    : `${t.components.forgotPasswordForm.send_reset_email_button}`}
                 </Button>
               </div>
               <div className="mt-4 text-center text-sm">
-                Already have an account?{" "}
+                {t.components.forgotPasswordForm.already_have_account_text}{" "}
                 <Link
                   href={`/${locale}/auth/login`}
                   className="underline underline-offset-4"
                 >
-                  Login
+                  {t.commons.login}
                 </Link>
               </div>
             </form>

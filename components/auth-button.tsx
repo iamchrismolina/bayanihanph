@@ -1,5 +1,6 @@
 "use client"
 
+import { useIntl } from "@/app/[lang]/intl-provider"
 import { createClient } from "@/lib/supabase/client"
 import { JwtPayload } from "@supabase/auth-js"
 import Link from "next/link"
@@ -13,6 +14,7 @@ export function AuthButton() {
   const [user, setUser] = useState<JwtPayload | null>(null)
   const pathname = usePathname()
   const locale = pathname.split("/")[1]
+  const { t } = useIntl()
 
   useEffect(() => {
     async function getUser() {
@@ -25,16 +27,16 @@ export function AuthButton() {
 
   return user ? (
     <div className="flex items-center gap-4">
-      Hey, {user.email}!
+      {t?.components.authButton.greeting} {user.email}!
       <LogoutButton />
     </div>
   ) : (
     <div className="flex gap-2">
       <Button asChild size="sm" variant={"outline"}>
-        <Link href={`/${locale}/auth/login`}>Sign in</Link>
+        <Link href={`/${locale}/auth/login`}>{t?.commons.sign_in}</Link>
       </Button>
       <Button asChild size="sm" variant={"default"}>
-        <Link href={`/${locale}/auth/sign-up`}>Sign up</Link>
+        <Link href={`/${locale}/auth/sign-up`}>{t?.commons.sign_up}</Link>
       </Button>
     </div>
   )

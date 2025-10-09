@@ -1,5 +1,6 @@
 "use client"
 
+import { useIntl } from "@/app/[lang]/intl-provider"
 import { useShelters } from "@/app/[lang]/shelters-provider"
 import {
   ShelterSchema,
@@ -46,6 +47,9 @@ export default function ShelterForm({
 }: FormProps) {
   const [isOpenConfirm, setIsOpenConfirm] = useState(false)
   const { addShelter, postNewShelter } = useShelters()
+  const { t } = useIntl()
+
+  if (!t) return <div>Loading Translations...</div>
 
   const form = useForm<ShelterInput, any, ShelterOutput | any>({
     resolver: zodResolver(ShelterSchema),
@@ -93,12 +97,12 @@ export default function ShelterForm({
               render={({ field }) => (
                 <FormItem>
                   <FormLabel className="font-medium text-black">
-                    Shelter Name *
+                    {t.components.shelterForm.shelter_name_label} *
                   </FormLabel>
                   <FormControl>
                     <Input
                       className="text-black"
-                      placeholder="Ex. Barangay Hall"
+                      placeholder={t.components.shelterForm.shelter_name_label}
                       {...field}
                       required
                     />
@@ -113,12 +117,12 @@ export default function ShelterForm({
               render={({ field }) => (
                 <FormItem>
                   <FormLabel className="font-medium text-black">
-                    Address *
+                    {t.commons.address} *
                   </FormLabel>
                   <FormControl>
                     <Input
                       className="text-black"
-                      placeholder="123 Main Street, City"
+                      placeholder={t.components.shelterForm.address_placeholder}
                       {...field}
                       required
                     />
@@ -137,7 +141,7 @@ export default function ShelterForm({
               render={({ field }) => (
                 <FormItem>
                   <FormLabel className="font-medium text-black">
-                    Status *
+                    {t.commons.status} *
                   </FormLabel>
                   <Select
                     onValueChange={field.onChange}
@@ -146,7 +150,12 @@ export default function ShelterForm({
                   >
                     <FormControl>
                       <SelectTrigger className="!bg-white text-black">
-                        <SelectValue placeholder="Select shelter status" />
+                        <SelectValue
+                          placeholder={
+                            t.components.shelterForm
+                              .select_shelter_status_placeholder
+                          }
+                        />
                       </SelectTrigger>
                     </FormControl>
                     <SelectContent className="relative left-5 z-[500] bg-white cursor-pointer">
@@ -154,19 +163,19 @@ export default function ShelterForm({
                         className="text-green-600 font-medium cursor-pointer flex"
                         value={ShelterStatusEnum.enum.OPEN}
                       >
-                        Open
+                        {t.commons.open}
                       </SelectItem>
                       <SelectItem
                         className="text-yellow-600 font-medium cursor-pointer"
                         value={ShelterStatusEnum.enum.MAINTENANCE}
                       >
-                        Maintenance
+                        {t.commons.maintenance}
                       </SelectItem>
                       <SelectItem
                         className="text-red-600 font-medium cursor-pointer flex"
                         value={ShelterStatusEnum.enum.CLOSED}
                       >
-                        Closed
+                        {t.commons.closed}
                       </SelectItem>
                     </SelectContent>
                   </Select>
@@ -184,7 +193,7 @@ export default function ShelterForm({
               render={({ field }) => (
                 <FormItem>
                   <FormLabel className="font-medium text-black">
-                    Capacity *
+                    {t.commons.capacity} *
                   </FormLabel>
                   <FormControl>
                     <Input
@@ -196,7 +205,7 @@ export default function ShelterForm({
                     />
                   </FormControl>
                   <FormDescription className="text-xs text-gray-500">
-                    Maximum number of people the shelter can hold
+                    {t.components.shelterForm.capacity_description}
                   </FormDescription>
                   <FormMessage />
                 </FormItem>
@@ -208,7 +217,7 @@ export default function ShelterForm({
               render={({ field }) => (
                 <FormItem>
                   <FormLabel className="font-medium text-black">
-                    Current Occupants *
+                    {t.components.shelterForm.current_occupants_label} *
                   </FormLabel>
                   <FormControl>
                     <Input
@@ -220,7 +229,7 @@ export default function ShelterForm({
                     />
                   </FormControl>
                   <FormDescription className="text-xs text-gray-500">
-                    People currently inside
+                    {t.components.shelterForm.current_occupants_description}
                   </FormDescription>
                   <FormMessage />
                 </FormItem>
@@ -235,12 +244,14 @@ export default function ShelterForm({
             render={({ field }) => (
               <FormItem>
                 <FormLabel className="font-medium text-black">
-                  Description
+                  {t.commons.description}
                 </FormLabel>
                 <FormControl>
                   <Textarea
                     rows={4}
-                    placeholder="Notes, caretaker info, contact no., conditions..."
+                    placeholder={
+                      t.components.shelterForm.description_placeholder
+                    }
                     className="resize-none text-black !bg-white
                     !focus-visible:outline-none !focus-visible:ring-0 !focus-visible:border-black !border-black !outline-none !outline-black !outline-0
                     "
@@ -255,7 +266,7 @@ export default function ShelterForm({
           {/* Submit */}
           <div className="w-full flex justify-end">
             <Button className="px-6 py-2 text-white rounded-lg bg-green-600 hover:bg-green-700">
-              Submit
+              {t.commons.submit}
             </Button>
           </div>
         </form>
@@ -265,10 +276,10 @@ export default function ShelterForm({
       <AlertButton
         dialogOpen={isOpenConfirm}
         dialogOpenChange={setIsOpenConfirm}
-        title="Share this shelter with the community?"
-        description="By adding this shelter, you help neighbors find a safe place during emergencies. You can edit or remove it later if needed."
-        cancelText="Not yet"
-        actionText="Yes, share shelter"
+        title={t.components.shelterForm.confirm_dialog_title}
+        description={t.components.shelterForm.confirm_dialog_description}
+        cancelText={t.components.shelterForm.confirm_dialog_cancel}
+        actionText={t.components.shelterForm.confirm_dialog_action}
         action={form.handleSubmit(onSubmit)}
       />
     </>

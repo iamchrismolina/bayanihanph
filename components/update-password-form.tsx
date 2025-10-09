@@ -1,5 +1,6 @@
 "use client"
 
+import { useIntl } from "@/app/[lang]/intl-provider"
 import { Button } from "@/components/ui/button"
 import {
   Card,
@@ -25,6 +26,9 @@ export function UpdatePasswordForm({
   const router = useRouter()
   const pathname = usePathname()
   const locale = pathname.split("/")[1]
+  const { t } = useIntl()
+
+  if (!t) return <div>Loading translations...</div>
 
   const handleForgotPassword = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -48,20 +52,26 @@ export function UpdatePasswordForm({
     <div className={cn("flex flex-col gap-6", className)} {...props}>
       <Card>
         <CardHeader>
-          <CardTitle className="text-2xl">Reset Your Password</CardTitle>
+          <CardTitle className="text-2xl">
+            {t.components.updatePasswordForm.title}
+          </CardTitle>
           <CardDescription>
-            Please enter your new password below.
+            {t.components.updatePasswordForm.description}
           </CardDescription>
         </CardHeader>
         <CardContent>
           <form onSubmit={handleForgotPassword}>
             <div className="flex flex-col gap-6">
               <div className="grid gap-2">
-                <Label htmlFor="password">New password</Label>
+                <Label htmlFor="password">
+                  {t.components.updatePasswordForm.new_password_label}
+                </Label>
                 <Input
                   id="password"
                   type="password"
-                  placeholder="New password"
+                  placeholder={
+                    t.components.updatePasswordForm.new_password_placeholder
+                  }
                   required
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
@@ -69,7 +79,9 @@ export function UpdatePasswordForm({
               </div>
               {error && <p className="text-sm text-red-500">{error}</p>}
               <Button type="submit" className="w-full" disabled={isLoading}>
-                {isLoading ? "Saving..." : "Save new password"}
+                {isLoading
+                  ? `${t.components.updatePasswordForm.saving_button}`
+                  : `${t.components.updatePasswordForm.save_new_password_button}`}
               </Button>
             </div>
           </form>
