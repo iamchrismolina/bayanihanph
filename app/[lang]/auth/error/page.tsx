@@ -1,39 +1,12 @@
-"use client"
+// app/[lang]/auth/error/page.tsx
+import ErrorPageClient from "./page-client"
 
-import { useIntl } from "@/app/[lang]/intl-provider"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { useSearchParams } from "next/navigation"
-
-export default function Page() {
-  const { t } = useIntl()
-  const error = useSearchParams().get("error")
-
-  if (!t) return <div>Loading Translations...</div>
-
-  return (
-    <div className="flex min-h-svh w-full items-center justify-center p-6 md:p-10">
-      <div className="w-full max-w-sm">
-        <div className="flex flex-col gap-6">
-          <Card>
-            <CardHeader>
-              <CardTitle className="text-2xl">
-                {t.pages.auth.error.title}
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              {error ? (
-                <p className="text-sm text-muted-foreground">
-                  {t.pages.auth.error.code_error}: {error}
-                </p>
-              ) : (
-                <p className="text-sm text-muted-foreground">
-                  {t.pages.auth.error.unspecified_error}
-                </p>
-              )}
-            </CardContent>
-          </Card>
-        </div>
-      </div>
-    </div>
-  )
+export default async function Page({
+  searchParams,
+}: {
+  searchParams: Promise<{ error?: string }>
+}) {
+  // since it's a promise, you await it:
+  const { error } = await searchParams
+  return <ErrorPageClient error={error} />
 }
