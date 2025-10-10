@@ -21,5 +21,17 @@ export function LogoutButton() {
     router.push(`/${locale}`)
   }
 
-  return <Button onClick={logout}>{t.commons.logout}</Button>
+  return (
+    <>
+      <Button
+        onClick={logout}
+        className="md:hidden bg-transparent w-full rounded-none shadow-none text-red-500 hover:text-red-600 font-medium"
+      >
+        {t.commons.logout}
+      </Button>
+      <Button onClick={logout} className="hidden md:block">
+        {t.commons.logout}
+      </Button>
+    </>
+  )
 }

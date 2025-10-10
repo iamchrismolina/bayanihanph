@@ -13,8 +13,9 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { createClient } from "@/lib/supabase/client"
 import { cn } from "@/lib/utils"
+import { ArrowLeft } from "lucide-react"
 import Link from "next/link"
-import { usePathname } from "next/navigation"
+import { usePathname, useRouter } from "next/navigation"
 import { useState } from "react"
 
 export function ForgotPasswordForm({
@@ -28,6 +29,7 @@ export function ForgotPasswordForm({
   const pathname = usePathname()
   const locale = pathname.split("/")[1]
   const { t } = useIntl()
+  const router = useRouter()
 
   if (!t) return <div>Loading Translations...</div>
 
@@ -55,6 +57,17 @@ export function ForgotPasswordForm({
     <div className={cn("flex flex-col gap-6", className)} {...props}>
       {success ? (
         <Card>
+          <button
+            className="self-start"
+            onClick={() => router.push(`/${locale}`)}
+          >
+            {pathname !== `/${locale}` && (
+              <ArrowLeft
+                color="white"
+                className="ml-2 mt-2 cursor-pointer opacity-20"
+              />
+            )}
+          </button>
           <CardHeader>
             <CardTitle className="text-2xl">
               {t.components.forgotPasswordForm.check_your_email_title}
@@ -74,6 +87,17 @@ export function ForgotPasswordForm({
         </Card>
       ) : (
         <Card>
+          <button
+            className="self-start"
+            onClick={() => router.push(`/${locale}`)}
+          >
+            {pathname !== `/${locale}` && (
+              <ArrowLeft
+                color="white"
+                className="ml-2 mt-2 cursor-pointer opacity-20"
+              />
+            )}
+          </button>
           <CardHeader>
             <CardTitle className="text-2xl">
               {t.components.forgotPasswordForm.reset_your_password_title}

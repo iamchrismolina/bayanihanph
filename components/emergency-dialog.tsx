@@ -17,11 +17,11 @@ export default function EmergencyResources() {
 
   return (
     <Dialog>
-      <DialogTrigger className="px-6 py-3 rounded-full bg-red-600 text-white font-medium shadow hover:bg-red-700">
+      <DialogTrigger className="px-6 py-3 rounded-full bg-red-600 text-white font-medium shadow hover:bg-red-700 text-xs md:text-lg">
         {t.components.emergencyDialog.trigger_button}
       </DialogTrigger>
 
-      <DialogContent className="z-[700] bg-neutral-50 max-w-lg p-6 rounded-xl shadow-xl overflow-y-auto max-h-[90vh]">
+      <DialogContent className="z-[1000] bg-neutral-50 max-w-lg p-6 rounded-none md:rounded-xl shadow-xl overflow-y-auto max-h-[90vh] max-h-full md:max-h-fit">
         <DialogClose className="absolute right-4 top-4 rounded-sm opacity-70 transition-opacity hover:opacity-100 focus:outline-none">
           <X className="h-4 w-4 text-black" />
         </DialogClose>

@@ -29,8 +29,8 @@
     "home": {
       "header_title": "Maghanap at Magbahagi ng Ligtas na Silungan",
       "header_description": "Mag-browse, mag-update, o magdagdag ng mga silungan para sa mga biktima.",
-      "dialog_signin": "Mag-sign in",
-      "dialog_signup": "Mag-sign up"
+      "dialog_signin": "Sign in",
+      "dialog_signup": "Sign up"
     },
     "shelters": {
       "toggle_off_set_location": "I-off ang pagtatakda ng lokasyon",

@@ -1,6 +1,7 @@
 "use client"
 
 import { useIntl } from "@/app/[lang]/intl-provider"
+import LanguageSwitcher from "@/components/language-switcher"
 import { createClient } from "@/lib/supabase/client"
 import { JwtPayload } from "@supabase/auth-js"
 import Link from "next/link"
@@ -8,6 +9,7 @@ import { usePathname } from "next/navigation"
 import { useEffect, useState } from "react"
 import { LogoutButton } from "./logout-button"
 import { Button } from "./ui/button"
+import { Separator } from "./ui/separator"
 
 export function AuthButton() {
   const supabase = createClient()
@@ -26,10 +28,18 @@ export function AuthButton() {
   }, [supabase])
 
   return user ? (
-    <div className="flex items-center gap-4">
-      {t?.components.authButton.greeting} {user.email}!
-      <LogoutButton />
-    </div>
+    <>
+      <div className="flex flex-col items-center gap-2 md:hidden text-sm text-center">
+        {t?.components.authButton.greeting} {user.email}!
+        <LanguageSwitcher locales={["en-US", "ceb-PH", "fil-PH"]} />
+        <Separator />
+        <LogoutButton />
+      </div>
+      <div className="hidden md:flex items-center gap-4">
+        {t?.components.authButton.greeting} {user.email}!
+        <LogoutButton />
+      </div>
+    </>
   ) : (
     <div className="flex gap-2">
       <Button asChild size="sm" variant={"outline"}>

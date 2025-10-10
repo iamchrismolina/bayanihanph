@@ -96,7 +96,7 @@ export default function PopupCustom({
 
   return (
     <>
-      <Popup>
+      <Popup autoClose={true} closeOnClick={true}>
         <div className="p-2 w-64 text-sm">
           {/* Title row with verification badge */}
           <div className="flex items-center justify-between mb-1">

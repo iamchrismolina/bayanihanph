@@ -87,7 +87,7 @@ export default function ShelterForm({
             e.preventDefault()
             setIsOpenConfirm(true)
           }}
-          className="relative z-[1200] space-y-8 bg-white p-6 rounded-2xl w-full mx-auto"
+          className="relative z-[1200] space-y-3 lg:space-y-8 bg-white px-4 py-2 lg:p-6 lg:rounded-2xl w-full mx-auto"
         >
           {/* Shelter Name + Address */}
           <div className="space-y-4">
@@ -264,7 +264,7 @@ export default function ShelterForm({
           />
 
           {/* Submit */}
-          <div className="w-full flex justify-end">
+          <div className="mt-4 lg:mt-0 w-full flex justify-end">
             <Button className="px-6 py-2 text-white rounded-lg bg-green-600 hover:bg-green-700">
               {t.commons.submit}
             </Button>

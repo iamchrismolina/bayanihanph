@@ -47,12 +47,12 @@ export default function LanguageSwitcher({ locales }: LanguageSwitcherProps) {
           variant="outline"
           className={`${
             pathname.includes("/shelters")
-              ? "bg-white border-none px-2"
-              : "bg-transparent border-b border-gray-200 p-0"
-          } hover:bg-gray-50 focus-visible:ring-0 w-28 hover:text-black text-black shadow-none`}
+              ? "md:bg-white border-none px-2"
+              : "md:bg-transparent border-b border-gray-200 p-0"
+          } bg-transparent hover:bg-gray-50 focus-visible:ring-0 w-28 hover:text-black text-black shadow-none`}
         >
           <Image
-            className="!bg-white max-w-min"
+            className=" max-w-min"
             src={`/${currentLanguage.icon}`}
             alt={currentLanguage.language}
             width={24}
