@@ -10,7 +10,6 @@ import {
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog"
 import { cn } from "@/lib/utils"
-import { type BaseSyntheticEvent } from "react"
 
 interface AlertButtonProps {
   dialogOpen?: boolean
@@ -22,7 +21,7 @@ interface AlertButtonProps {
   cancelText: string
   actionText: string
   cancel?: <T, U>(...args: T[]) => U
-  action: <T extends BaseSyntheticEvent<object, any, any>>(...args: T[]) => void
+  action: () => void
 }
 
 export default function AlertButton({

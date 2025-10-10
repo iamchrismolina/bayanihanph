@@ -60,7 +60,9 @@ export default async function RootLayout({
       shelter.confirmations = shelter.shelterConfirmations.length
       return shelter
     })
-    .map(({ shelterConfirmations, ...shelters }) => shelters)
+    .map(
+      ({ shelterConfirmations: _shelterConfirmations, ...shelters }) => shelters
+    )
 
   const initialShelters = sheltersOnly
 

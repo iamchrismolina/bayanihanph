@@ -2,11 +2,11 @@
 
 import { createClient } from "@/lib/supabase/client"
 import { type User } from "@/types/user"
+import type { User as SupabaseUser } from "@supabase/supabase-js"
 import { createContext, useContext, useEffect, useState } from "react"
 
 type AuthContext = {
   currentUser?: User | null
-  setUser: (newUser: User) => void
   removeUser: () => void
 }
 
@@ -14,6 +14,11 @@ const AuthContext = createContext<AuthContext | undefined>(undefined)
 
 interface AuthProviderProps {
   children: React.ReactNode
+}
+
+// Extend Supabase User type to include custom fields
+interface ExtendedSupabaseUser extends SupabaseUser {
+  role?: string
 }
 
 export default function AuthProvider({ children }: AuthProviderProps) {
@@ -27,11 +32,11 @@ export default function AuthProvider({ children }: AuthProviderProps) {
         if (error) throw error
 
         if (data.session?.user) {
-          const authUser = data.session.user
+          const authUser = data.session.user as ExtendedSupabaseUser
           const loggedUser: User = {
             id: authUser.id,
             phone: authUser.phone,
-            role: (authUser as any).role, // Supabase default user doesn’t have role, adjust if custom
+            role: authUser.role ?? authUser.app_metadata?.role,
             email: authUser.email,
           }
           setUser(loggedUser)
@@ -52,14 +57,12 @@ export default function AuthProvider({ children }: AuthProviderProps) {
       data: { subscription },
     } = supabase.auth.onAuthStateChange((_event, session) => {
       if (session?.user) {
-        const authUser = session.user
+        const authUser = session.user as ExtendedSupabaseUser
         const loggedUser: User = {
           id: authUser.id,
           phone: authUser.phone,
           email: authUser.email,
-          role:
-            (authUser as any).role ??
-            (authUser.app_metadata?.role as string | undefined),
+          role: authUser.role ?? authUser.app_metadata?.role,
         }
 
         setUser(loggedUser)
@@ -82,7 +85,7 @@ export default function AuthProvider({ children }: AuthProviderProps) {
   }
 
   return (
-    <AuthContext.Provider value={{ currentUser, setUser, removeUser }}>
+    <AuthContext.Provider value={{ currentUser, removeUser }}>
       {children}
     </AuthContext.Provider>
   )

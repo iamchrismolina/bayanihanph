@@ -2,13 +2,6 @@
 
 import { useIntl } from "@/app/[lang]/intl-provider"
 import { useShelters } from "@/app/[lang]/shelters-provider"
-import {
-  ShelterSchema,
-  ShelterStatusEnum,
-  type Shelter,
-  type ShelterInput,
-  type ShelterOutput,
-} from "@/app/types/shelter"
 import AlertButton from "@/components/alert-button"
 import { Button } from "@/components/ui/button"
 import {
@@ -29,6 +22,13 @@ import {
   SelectValue,
 } from "@/components/ui/select"
 import { Textarea } from "@/components/ui/textarea"
+import {
+  ShelterSchema,
+  ShelterStatusEnum,
+  type Shelter,
+  type ShelterInput,
+  type ShelterOutput,
+} from "@/types/shelter"
 import { camelToSnake } from "@/utils/caseConverter"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { useState } from "react"
@@ -49,8 +49,7 @@ export default function ShelterForm({
   const { addShelter, postNewShelter } = useShelters()
   const { t } = useIntl()
 
-  if (!t) return <div>Loading Translations...</div>
-
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const form = useForm<ShelterInput, any, ShelterOutput | any>({
     resolver: zodResolver(ShelterSchema),
     defaultValues: {
@@ -64,6 +63,8 @@ export default function ShelterForm({
       description: "",
     },
   })
+
+  if (!t) return <div>Loading Translations...</div>
 
   function onSubmit(values: Shelter) {
     const newShelter = {

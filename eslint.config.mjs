@@ -14,8 +14,15 @@ const eslintConfig = [
   {
     rules: {
       eqeqeq: "off",
-      "no-unused-vars": "error",
+      "no-unused-vars": "off",
       "prefer-const": ["error", { ignoreReadBeforeAssign: true }],
+      "@typescript-eslint/no-unused-vars": [
+        "error",
+        {
+          argsIgnorePattern: "^_",
+          varsIgnorePattern: "^_",
+        },
+      ],
     },
   },
 ]

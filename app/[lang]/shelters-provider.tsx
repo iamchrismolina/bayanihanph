@@ -7,7 +7,13 @@ import {
   type UIShelter,
 } from "@/types/shelter"
 import { camelToSnake, snakeToCamel } from "@/utils/caseConverter"
-import React, { createContext, useContext, useEffect, useState } from "react"
+import React, {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useState,
+} from "react"
 import { toast } from "sonner"
 
 type SheltersContext = {
@@ -33,34 +39,40 @@ export default function SheltersProvider({
   const [shelters, setShelters] = useState<UIShelter[]>(initialShelters)
   const supabase = createClient()
 
-  async function refreshShelters() {
-    try {
-      const { data: sheltersConfirmations, error } = await supabase
-        .from("shelters")
-        .select(
-          `*, shelter_confirmations (id, shelter_id, user_id, created_at)`
+  const refreshShelters = useCallback(
+    async function () {
+      try {
+        const { data: sheltersConfirmations, error } = await supabase
+          .from("shelters")
+          .select(
+            `*, shelter_confirmations (id, shelter_id, user_id, created_at)`
+          )
+
+        if (error) throw error
+
+        const camelCasedSheltersConfirmations = sheltersConfirmations.map(
+          (shelterConfirmations) => snakeToCamel(shelterConfirmations)
         )
 
-      if (error) throw error
+        const sheltersOnly = camelCasedSheltersConfirmations
+          .map((shelter: ShelterWithConfirmations) => {
+            shelter.confirmations = shelter.shelterConfirmations.length
+            return shelter
+          })
+          .map(
+            ({ shelterConfirmations: _shelterConfirmations, ...shelters }) =>
+              shelters
+          )
 
-      const camelCasedSheltersConfirmations = sheltersConfirmations.map(
-        (shelterConfirmations) => snakeToCamel(shelterConfirmations)
-      )
-
-      const sheltersOnly = camelCasedSheltersConfirmations
-        .map((shelter: ShelterWithConfirmations) => {
-          shelter.confirmations = shelter.shelterConfirmations.length
-          return shelter
-        })
-        .map(({ shelterConfirmations, ...shelters }) => shelters)
-
-      setShelters((sheltersOnly as UIShelter[]) ?? [])
-    } catch (error: unknown) {
-      console.error(
-        error instanceof Error ? error.message : `An error occurred ${error}`
-      )
-    }
-  }
+        setShelters((sheltersOnly as UIShelter[]) ?? [])
+      } catch (error: unknown) {
+        console.error(
+          error instanceof Error ? error.message : `An error occurred ${error}`
+        )
+      }
+    },
+    [supabase]
+  )
 
   const postNewShelter = async (newShelter: Shelter) => {
     const tempId = `temp-${Date.now()}`
@@ -127,7 +139,7 @@ export default function SheltersProvider({
 
   useEffect(() => {
     if (!initialShelters || initialShelters.length === 0) refreshShelters()
-  }, [])
+  }, [initialShelters, refreshShelters])
 
   return (
     <SheltersContext.Provider

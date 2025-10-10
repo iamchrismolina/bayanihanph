@@ -67,7 +67,7 @@ export default function EmergencyResources() {
         {t.components.emergencyDialog.trigger_button}
       </DialogTrigger>
 
-      <DialogContent className="z-[1000] bg-neutral-50 max-w-lg p-6 rounded-none md:rounded-xl shadow-xl overflow-y-auto max-h-[90vh]">
+      <DialogContent className="z-[1000] bg-neutral-50 max-w-lg p-6 rounded-none md:rounded-xl shadow-xl overflow-y-auto max-h-[90vh] no-scrollbar">
         <DialogClose className="absolute right-4 top-4 rounded-sm opacity-70 transition-opacity hover:opacity-100 focus:outline-none">
           <X className="h-4 w-4 text-black" />
         </DialogClose>

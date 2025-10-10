@@ -1,13 +1,15 @@
+"use client"
+
 import { useIntl } from "@/app/[lang]/intl-provider"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 
-export default async function Page({
+export default function Page({
   searchParams,
 }: {
-  searchParams: Promise<{ error: string }>
+  searchParams: { error?: string }
 }) {
-  const params = await searchParams
   const { t } = useIntl()
+  const params = searchParams
 
   if (!t) return <div>Loading Translations...</div>
 

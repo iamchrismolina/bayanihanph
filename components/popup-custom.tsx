@@ -7,6 +7,7 @@ import { createClient } from "@/lib/supabase/client"
 import { ShelterStatus } from "@/types/shelter"
 import { AlertCircle, CheckCircle, ThumbsUp } from "lucide-react"
 import dynamic from "next/dynamic"
+import Image from "next/image"
 import { useState } from "react"
 import AlertButton from "./alert-button"
 
@@ -190,9 +191,11 @@ export default function PopupCustom({
               rel="noopener noreferrer"
               className="flex items-center gap-1 px-2 py-1 rounded-md google-color text-white text-sm flex-1"
             >
-              <img
+              <Image
                 src="/google-maps.svg"
                 alt="Google Maps"
+                width="4"
+                height="4"
                 className="w-4 h-4 bg-white rounded-full"
               />
               <span className="text-white">Google Maps</span>
@@ -203,7 +206,13 @@ export default function PopupCustom({
               rel="noopener noreferrer"
               className="flex items-center gap-1 justify-center py-1 rounded-md waze-color text-sm flex-1"
             >
-              <img src="/waze.svg" alt="Waze" className="w-4 h-4" />
+              <Image
+                src="/waze.svg"
+                alt="Waze"
+                className="w-4 h-4"
+                width="4"
+                height="4"
+              />
               <span className="font-semibold text-black">Waze</span>
             </a>
           </div>
