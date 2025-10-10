@@ -2,14 +2,11 @@
 
 import { useIntl } from "@/app/[lang]/intl-provider"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { useSearchParams } from "next/navigation"
 
-export default function Page({
-  searchParams,
-}: {
-  searchParams: { error?: string }
-}) {
+export default function Page() {
   const { t } = useIntl()
-  const params = searchParams
+  const error = useSearchParams().get("error")
 
   if (!t) return <div>Loading Translations...</div>
 
@@ -24,9 +21,9 @@ export default function Page({
               </CardTitle>
             </CardHeader>
             <CardContent>
-              {params?.error ? (
+              {error ? (
                 <p className="text-sm text-muted-foreground">
-                  {t.pages.auth.error.code_error}: {params.error}
+                  {t.pages.auth.error.code_error}: {error}
                 </p>
               ) : (
                 <p className="text-sm text-muted-foreground">
