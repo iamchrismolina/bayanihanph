@@ -62,7 +62,7 @@ export default function Home() {
                 alt="App logo"
               />
               <h1 className="text-black md:font-semibold text-sm md:text-base">
-                CebuHelp
+                BayanihanPH
               </h1>
             </Link>
             <div className="flex items-center gap-4 md:hidden">

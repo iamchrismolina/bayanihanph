@@ -49,7 +49,7 @@ export default function AlertButton({
       >
         {trigger}
       </AlertDialogTrigger>
-      <AlertDialogContent className="z-[500] data-[state=open]:!animate-none data-[state=closed]:!animate-none bg-amber-50">
+      <AlertDialogContent className="z-[3000] data-[state=open]:!animate-none data-[state=closed]:!animate-none bg-amber-50">
         <AlertDialogHeader>
           <AlertDialogTitle className="text-black">{title}</AlertDialogTitle>
           <AlertDialogDescription className="text-gray-700">

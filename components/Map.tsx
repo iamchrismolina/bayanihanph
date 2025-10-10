@@ -25,15 +25,32 @@ interface MapProps {
 
 export default function Map({ children }: MapProps) {
   const [mounted, setMounted] = useState(false)
+  const [userLocation, setUserLocation] = useState<[number, number] | null>(
+    null
+  )
 
-  useEffect(() => setMounted(true), [])
+  useEffect(() => {
+    setMounted(true)
+
+    // Try to get user location
+    if (navigator.geolocation) {
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          setUserLocation([pos.coords.latitude, pos.coords.longitude])
+        },
+        () => {
+          console.warn("User denied location or error occurred")
+        }
+      )
+    }
+  }, [])
 
   if (!mounted) return null
 
   return (
     <MapContainer
-      center={[11.0456, 123.9853]}
-      zoom={12}
+      center={userLocation || [12.8797, 121.774]}
+      zoom={userLocation ? 13 : 6}
       minZoom={3}
       maxBounds={[
         [-90, -180],

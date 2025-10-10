@@ -18,26 +18,25 @@ interface AuthProviderProps {
 
 export default function AuthProvider({ children }: AuthProviderProps) {
   const [currentUser, setCurrentUser] = useState<User | undefined | null>(null)
-  const [sessionToken, setSessionToken] = useState<string | undefined>()
   const supabase = createClient()
 
   useEffect(() => {
     async function getSession() {
       try {
         const { data, error } = await supabase.auth.getSession()
-
         if (error) throw error
 
         if (data.session?.user) {
           const authUser = data.session.user
-          const loggedUser = {
+          const loggedUser: User = {
             id: authUser.id,
             phone: authUser.phone,
-            role: authUser.role,
+            role: (authUser as any).role, // Supabase default user doesn’t have role, adjust if custom
             email: authUser.email,
           }
           setUser(loggedUser)
-          setSessionToken(data.session.access_token)
+        } else {
+          removeUser()
         }
       } catch (error: unknown) {
         console.error(
@@ -47,7 +46,32 @@ export default function AuthProvider({ children }: AuthProviderProps) {
     }
 
     getSession()
-  }, [])
+
+    // 🔥 Listen for auth state changes
+    const {
+      data: { subscription },
+    } = supabase.auth.onAuthStateChange((_event, session) => {
+      if (session?.user) {
+        const authUser = session.user
+        const loggedUser: User = {
+          id: authUser.id,
+          phone: authUser.phone,
+          email: authUser.email,
+          role:
+            (authUser as any).role ??
+            (authUser.app_metadata?.role as string | undefined),
+        }
+
+        setUser(loggedUser)
+      } else {
+        removeUser()
+      }
+    })
+
+    return () => {
+      subscription.unsubscribe()
+    }
+  }, [supabase])
 
   const setUser = (newUser: User) => {
     setCurrentUser(newUser)

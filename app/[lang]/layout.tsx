@@ -17,9 +17,9 @@ const defaultUrl = process.env.VERCEL_URL
 
 export const metadata: Metadata = {
   metadataBase: new URL(defaultUrl),
-  title: "CebuHelp – Bayanihan in Times of Need",
+  title: "BayanihanPH – Bayanihan in Times of Need",
   description:
-    "CebuHelp connects people to nearby shelters, resources, and updates — built with bayanihan in mind.",
+    "BayanihanPH connects people to nearby shelters, resources, and updates — built with bayanihan in mind.",
 }
 
 const geistSans = Geist({
