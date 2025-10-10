@@ -36,11 +36,11 @@ export default async function RootLayout({
   params,
   children,
 }: Readonly<{
-  params: Promise<{ lang: "en-US" | "ceb-PH" | "fil-PH" }>
+  params: Promise<{ lang: string }>
   children: React.ReactNode
 }>) {
   const { lang } = await params
-  const dict = await getDictionary(lang)
+  const dict = await getDictionary(lang as "en-US" | "ceb-PH" | "fil-PH")
 
   const supabase = await createClient()
   const { data: sheltersConfirmations, error } = await supabase
