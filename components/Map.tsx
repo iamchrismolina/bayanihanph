@@ -4,7 +4,6 @@ import "leaflet/dist/leaflet.css"
 import dynamic from "next/dynamic"
 import { useEffect, useState } from "react"
 import { ZoomControl } from "react-leaflet"
-import MarkerClusterGroup from "react-leaflet-markercluster"
 
 const MapContainer = dynamic(
   () => import("react-leaflet").then((mod) => mod.MapContainer),
@@ -26,24 +25,9 @@ interface MapProps {
 
 export default function Map({ children }: MapProps) {
   const [mounted, setMounted] = useState(false)
-  const [userLocation, setUserLocation] = useState<[number, number] | null>(
-    null
-  )
 
   useEffect(() => {
     setMounted(true)
-
-    // Try to get user location
-    if (navigator.geolocation) {
-      navigator.geolocation.getCurrentPosition(
-        (pos) => {
-          setUserLocation([pos.coords.latitude, pos.coords.longitude])
-        },
-        () => {
-          console.warn("User denied location or error occurred")
-        }
-      )
-    }
   }, [])
 
   if (!mounted) return null
