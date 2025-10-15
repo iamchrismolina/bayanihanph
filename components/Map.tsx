@@ -4,6 +4,7 @@ import "leaflet/dist/leaflet.css"
 import dynamic from "next/dynamic"
 import { useEffect, useState } from "react"
 import { ZoomControl } from "react-leaflet"
+import MarkerClusterGroup from "react-leaflet-markercluster"
 
 const MapContainer = dynamic(
   () => import("react-leaflet").then((mod) => mod.MapContainer),
@@ -49,13 +50,14 @@ export default function Map({ children }: MapProps) {
 
   return (
     <MapContainer
-      center={userLocation || [12.8797, 121.774]}
-      zoom={userLocation ? 13 : 6}
+      center={[12.8797, 121.774]}
+      zoom={6}
       minZoom={3}
       maxBounds={[
         [-90, -180],
         [90, 180],
       ]}
+      maxZoom={19}
       maxBoundsViscosity={1.0}
       scrollWheelZoom={true}
       zoomControl={false}

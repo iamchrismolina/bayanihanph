@@ -136,5 +136,7 @@
       "already_have_account_text": "May account na?"
     }
   },
-  "errors": {}
+  "errors": {
+    "form_submit": "Nagkaroon ng error sa iyong mga input field."
+  }
 }

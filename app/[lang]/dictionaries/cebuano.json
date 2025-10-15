@@ -136,5 +136,7 @@
       "already_have_account_text": "Naa na kay account?"
     }
   },
-  "errors": {}
+  "errors": {
+    "form_submit": "Usa ka sayup sa imong input field nahitabo."
+  }
 }

@@ -136,5 +136,7 @@
       "already_have_account_text": "Already have an account?"
     }
   },
-  "errors": {}
+  "errors": {
+    "form_submit": "An error in your input fields occurred."
+  }
 }

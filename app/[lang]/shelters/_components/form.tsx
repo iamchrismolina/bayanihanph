@@ -73,6 +73,7 @@ export default function ShelterForm({
       confirmations: 0,
     }
 
+    console.log("HERE")
     const snakedCasedShelter = camelToSnake(newShelter)
     postNewShelter(snakedCasedShelter)
     addShelter(newShelter)
@@ -97,18 +98,18 @@ export default function ShelterForm({
               name="name"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel className="font-medium text-black">
+                  <FormLabel className="text-sm md:text-base font-medium text-black">
                     {t.components.shelterForm.shelter_name_label} *
                   </FormLabel>
                   <FormControl>
                     <Input
-                      className="text-black"
+                      className="text-black text-sm md:text-base"
                       placeholder={t.components.shelterForm.shelter_name_label}
                       {...field}
                       required
                     />
                   </FormControl>
-                  <FormMessage />
+                  <FormMessage className="text-xs" />
                 </FormItem>
               )}
             />
@@ -117,18 +118,18 @@ export default function ShelterForm({
               name="address"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel className="font-medium text-black">
+                  <FormLabel className="text-sm md:text-base font-medium text-black">
                     {t.commons.address} *
                   </FormLabel>
                   <FormControl>
                     <Input
-                      className="text-black"
+                      className="text-black text-sm md:text-base"
                       placeholder={t.components.shelterForm.address_placeholder}
                       {...field}
                       required
                     />
                   </FormControl>
-                  <FormMessage />
+                  <FormMessage className="text-xs" />
                 </FormItem>
               )}
             />
@@ -141,7 +142,7 @@ export default function ShelterForm({
               name="status"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel className="font-medium text-black">
+                  <FormLabel className="text-sm md:text-base font-medium text-black">
                     {t.commons.status} *
                   </FormLabel>
                   <Select
@@ -150,7 +151,7 @@ export default function ShelterForm({
                     required
                   >
                     <FormControl>
-                      <SelectTrigger className="!bg-white text-black">
+                      <SelectTrigger className="!bg-white text-black text-sm md:text-base">
                         <SelectValue
                           placeholder={
                             t.components.shelterForm
@@ -159,7 +160,7 @@ export default function ShelterForm({
                         />
                       </SelectTrigger>
                     </FormControl>
-                    <SelectContent className="relative left-5 z-[500] bg-white cursor-pointer">
+                    <SelectContent className="relative left-10 z-[2500] bg-white cursor-pointer">
                       <SelectItem
                         className="text-green-600 font-medium cursor-pointer flex"
                         value={ShelterStatusEnum.enum.OPEN}
@@ -180,7 +181,7 @@ export default function ShelterForm({
                       </SelectItem>
                     </SelectContent>
                   </Select>
-                  <FormMessage />
+                  <FormMessage className="text-xs" />
                 </FormItem>
               )}
             />
@@ -193,12 +194,12 @@ export default function ShelterForm({
               name="capacity"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel className="font-medium text-black">
+                  <FormLabel className="text-sm md:text-base font-medium text-black">
                     {t.commons.capacity} *
                   </FormLabel>
                   <FormControl>
                     <Input
-                      className="appearance-none [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none [&::-moz-inner-spin-button]:appearance-none text-black"
+                      className="appearance-none [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none [&::-moz-inner-spin-button]:appearance-none text-black text-sm md:text-base"
                       type="number"
                       min={0}
                       placeholder="0"
@@ -208,7 +209,7 @@ export default function ShelterForm({
                   <FormDescription className="text-xs text-gray-500">
                     {t.components.shelterForm.capacity_description}
                   </FormDescription>
-                  <FormMessage />
+                  <FormMessage className="text-xs" />
                 </FormItem>
               )}
             />
@@ -217,12 +218,12 @@ export default function ShelterForm({
               name="currentOccupancy"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel className="font-medium text-black">
+                  <FormLabel className="text-sm md:text-base font-medium text-black whitespace-nowrap">
                     {t.components.shelterForm.current_occupants_label} *
                   </FormLabel>
                   <FormControl>
                     <Input
-                      className="appearance-none [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none [&::-moz-inner-spin-button]:appearance-none text-black"
+                      className="appearance-none [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none [&::-moz-inner-spin-button]:appearance-none text-black text-sm md:text-base"
                       type="number"
                       min={0}
                       placeholder="0"
@@ -232,7 +233,7 @@ export default function ShelterForm({
                   <FormDescription className="text-xs text-gray-500">
                     {t.components.shelterForm.current_occupants_description}
                   </FormDescription>
-                  <FormMessage />
+                  <FormMessage className="text-xs" />
                 </FormItem>
               )}
             />
@@ -244,7 +245,7 @@ export default function ShelterForm({
             name="description"
             render={({ field }) => (
               <FormItem>
-                <FormLabel className="font-medium text-black">
+                <FormLabel className="text-sm md:text-base font-medium text-black">
                   {t.commons.description}
                 </FormLabel>
                 <FormControl>
@@ -253,20 +254,20 @@ export default function ShelterForm({
                     placeholder={
                       t.components.shelterForm.description_placeholder
                     }
-                    className="resize-none text-black !bg-white
+                    className="text-sm md:text-base resize-none text-black !bg-white
                     !focus-visible:outline-none !focus-visible:ring-0 !focus-visible:border-black !border-black !outline-none !outline-black !outline-0
                     "
                     {...field}
                   />
                 </FormControl>
-                <FormMessage />
+                <FormMessage className="text-xs" />
               </FormItem>
             )}
           />
 
           {/* Submit */}
           <div className="mt-4 lg:mt-0 w-full flex justify-end">
-            <Button className="px-6 py-2 text-white rounded-lg bg-green-600 hover:bg-green-700">
+            <Button className="px-4 py-1 md:px-6 md:py-2 text-white rounded-lg bg-green-600 hover:bg-green-700">
               {t.commons.submit}
             </Button>
           </div>

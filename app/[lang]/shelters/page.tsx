@@ -123,7 +123,7 @@ export default function ShelterPage() {
         open={isOpenShelterModal}
         onOpenChange={(val) => setIsOpenShelterModal(val)}
       >
-        <DialogContent className="z-[2500] data-[state=open]:!animate-none data-[state=closed]:!animate-none items-center bg-neutral-50 shadow-xl rounded-xl h-fit min-w-full md:min-w-fit rounded-none lg:max-h-min py-8 px-0 lg:!px-0 lg!p-0 lg:!max-w-2xl bg-white sm:max-w-lg lg:rounded-xl">
+        <DialogContent className="z-[2500] data-[state=open]:!animate-none data-[state=closed]:!animate-none items-center bg-neutral-50 shadow-xl rounded-xl  max-h-fit md:h-fit min-w-full md:min-w-fit rounded-none lg:max-h-min py-4 px-0 lg:!px-0 lg!p-0 lg:!max-w-2xl bg-white sm:max-w-lg lg:rounded-xl">
           <DialogClose className="absolute right-4 top-4 rounded-sm opacity-70 transition-opacity hover:opacity-100 focus:outline-none">
             <X className="h-4 w-4 text-black" />
           </DialogClose>
