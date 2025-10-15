@@ -160,7 +160,7 @@ export default function ShelterForm({
                         />
                       </SelectTrigger>
                     </FormControl>
-                    <SelectContent className="relative left-10 z-[2500] bg-white cursor-pointer">
+                    <SelectContent className="relative left-5 z-[2500] bg-white cursor-pointer">
                       <SelectItem
                         className="text-green-600 font-medium cursor-pointer flex"
                         value={ShelterStatusEnum.enum.OPEN}
