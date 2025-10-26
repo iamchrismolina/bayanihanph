@@ -17,10 +17,10 @@ The app supports English, Cebuano, and Tagalog, and uses interactive maps so peo
 
 ### Tech Stack
 
-- Nuxt (Vue 3)
+- Next (React)
 - Tailwind CSS
 - Leaflet + OpenStreetMap
-- Firebase (Auth & Firestore)
+- Firebase (Auth)
 - Deployed on Vercel
 
 ---
@@ -43,5 +43,6 @@ I wanted it to feel simple and reliable, especially for people who might need it
 
 ### License
 
-© 2025 Chris Molina. All rights reserved.  
-This repository is for portfolio purposes only. Please don’t reuse the source without permission.
+© 2025 Chris Molina.  
+This project is shared publicly to promote community cooperation and disaster preparedness.  
+You’re welcome to explore, learn from, or contribute to it — but please don’t reuse the code for commercial or misleading purposes without permission.
