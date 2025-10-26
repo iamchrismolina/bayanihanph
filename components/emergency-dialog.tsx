@@ -14,14 +14,14 @@ export default function EmergencyResources() {
   const { t } = useIntl()
   if (!t) return <div>Loading translations...</div>
 
-  // 🔹 Hotline type
+  // Hotline type
   type Hotline = {
     label: string
     number: string
     source?: string
   }
 
-  // 🔹 Hotlines by region
+  // Hotlines by region
   const hotlines: Record<string, Hotline[]> = {
     Philippines: [
       {
@@ -83,7 +83,7 @@ export default function EmergencyResources() {
         </DialogHeader>
 
         <div className="space-y-6 text-sm mt-4">
-          {/* 🔹 Hotlines grouped by region */}
+          {/* Hotlines grouped by region */}
           <section>
             <h3 className="font-semibold text-gray-800 flex items-center gap-2">
               🚨 {t.components.emergencyDialog.hotlines_title} (Do let me know

@@ -1,5 +1,47 @@
-  <img alt="BayanihanPH image" src="./public/bayanihanph.png">
+<img alt="BayanihanPH preview" src="./public/bayanihanph.png" width="600"/>
 
-## Bayanihan-PH
+# BayanihanPH
 
-BayanihanPH is a community-driven web application built to assist Filipinos during natural disasters like earthquakes. It enables users to find, add, and confirm safe shelters in real time, fostering a culture of bayanihan (community cooperation). The platform integrates geolocation, interactive mapping (Leaflet), and multilingual support (English, Cebuano, Tagalog) to make it accessible and relevant nationwide.
+BayanihanPH is a web app that helps Filipinos find and share safe shelters during natural disasters like earthquakes.  
+It aims to promote _bayanihan_ — the spirit of helping one another — by letting users add, confirm, and locate shelters in real time.
+
+The app supports English, Cebuano, and Tagalog, and uses interactive maps so people can quickly find verified information that’s relevant to their area.
+
+---
+
+### Live Demo
+
+[bayanihanph.vercel.app](https://bayanihanph.vercel.app)
+
+---
+
+### Tech Stack
+
+- Nuxt (Vue 3)
+- Tailwind CSS
+- Leaflet + OpenStreetMap
+- Firebase (Auth & Firestore)
+- Deployed on Vercel
+
+---
+
+### Features
+
+- Real-time map of verified shelters
+- Multilingual support
+- Authenticated user contributions
+- Responsive layout for mobile and desktop
+
+---
+
+### Notes
+
+The project focuses on clear structure, readable code, and a straightforward user experience.  
+I wanted it to feel simple and reliable, especially for people who might need it during emergencies.
+
+---
+
+### License
+
+© 2025 Chris Molina. All rights reserved.  
+This repository is for portfolio purposes only. Please don’t reuse the source without permission.

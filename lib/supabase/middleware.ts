@@ -45,6 +45,7 @@ export async function updateSession(request: NextRequest) {
 
   // IMPORTANT: If you remove getClaims() and you use server-side rendering
   // with the Supabase client, your users may be randomly logged out.
+
   const { data } = await supabase.auth.getClaims()
   const user = data?.claims
 
@@ -52,9 +53,7 @@ export async function updateSession(request: NextRequest) {
   const { pathname } = request.nextUrl
   const pathnameLocale = pathname.split("/")[1]
 
-  // ----------------------
   // CASE 0: Invalid locale → redirect to default locale with same path
-  // ----------------------
   if (pathnameLocale && !locales.includes(pathnameLocale)) {
     const url = request.nextUrl.clone()
     const restOfPath = pathname.split("/").slice(2).join("/")
@@ -66,18 +65,14 @@ export async function updateSession(request: NextRequest) {
     ? pathnameLocale
     : "ceb-PH"
 
-  // ----------------------
   // CASE 1: Root "/" → redirect to "/en"
-  // ----------------------
   if (pathname === "/") {
     const url = request.nextUrl.clone()
     url.pathname = "/ceb-PH"
     return NextResponse.redirect(url)
   }
 
-  // ----------------------
   // CASE 2: Normalize auth routes
-  // ----------------------
   if (
     pathname === `/${currentLocale}/auth` ||
     pathname === `/${currentLocale}/login`
@@ -87,9 +82,7 @@ export async function updateSession(request: NextRequest) {
     return NextResponse.redirect(url)
   }
 
-  // ----------------------
   // CASE 3: User IS authenticated
-  // ----------------------
   if (user) {
     const authPages = [
       `/${currentLocale}`,
@@ -111,9 +104,7 @@ export async function updateSession(request: NextRequest) {
     }
   }
 
-  // ----------------------
   // CASE 4: User NOT authenticated
-  // ----------------------
   if (!user) {
     const isAuthRoute = pathname.startsWith(`/${currentLocale}/auth`)
 
